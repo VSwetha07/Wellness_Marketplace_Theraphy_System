@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Profile Setup Page</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ["Inter", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+/* 🌿 NEW WELLNESS / THERAPY BACKGROUND IMAGE */
+.wellness-bg {
+  background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+</style>
+</head>
+
+<body class="font-display">
+
+<!-- PAGE -->
+<div class="relative min-h-screen wellness-bg overflow-x-hidden">
+
+  <!-- DARK OVERLAY -->
+  <div class="absolute inset-0 bg-black/45"></div>
+
+  <!-- CONTENT -->
+  <div class="relative z-10">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between px-6 py-4 text-white">
+      <h2 class="text-xl font-bold">Patient Details</h2>
+      <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="material-symbols-outlined">settings</span>
+        <div class="w-10 h-10 rounded-full bg-white/30"></div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex justify-center py-10 px-4">
+      <div class="w-full max-w-4xl">
+
+        <!-- TITLE -->
+        <h1 class="text-white text-4xl font-black mb-2">Set Up Your Profile</h1>
+        <p class="text-white/80 mb-8">
+          Complete your profile to get the most out of our platform.
+        </p>
+
+        <!-- PERSONAL INFO -->
+        <div class="mb-8 bg-transparent backdrop-blur-md border border-white/25 rounded-xl shadow-lg">
+          <h2 class="text-white text-xl font-bold px-6 py-4 border-b border-white/20">
+            Personal Information
+          </h2>
+
+          <form class="p-6 space-y-6 text-white">
+            <div class="grid md:grid-cols-2 gap-6">
+              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+                     placeholder="First Name">
+              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+                     placeholder="Last Name">
+            </div>
+
+            <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+                   placeholder="Professional Headline">
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+                     placeholder="Location">
+              <select class="w-full bg-transparent border border-white/40 rounded-lg p-3 text-white">
+                <option>India</option>
+                <option>USA</option>
+                <option>UK</option>
+              </select>
+            </div>
+
+            <textarea rows="4"
+              class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+              placeholder="About Me"></textarea>
+          </form>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="bg-transparent backdrop-blur-md border border-white/25 rounded-xl shadow-lg">
+          <h2 class="text-white text-xl font-bold px-6 py-4 border-b border-white/20">
+            Contact & Social Links
+          </h2>
+
+          <form class="p-6 space-y-6 text-white">
+            <div class="grid md:grid-cols-2 gap-6">
+              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3"
+                     value="user@example.com" readonly>
+              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+                     placeholder="Website URL">
+            </div>
+
+            <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+                   placeholder="Instagram ID">
+          </form>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex justify-end gap-4 mt-8">
+          <button id="skipBtn"
+            class="px-6 py-3 border border-white text-white rounded-lg hover:bg-white/10">
+            Skip for Now
+          </button>
+          <button id="saveBtn"
+            class="px-6 py-3 bg-white/90 text-black rounded-lg font-bold hover:bg-white">
+            Save Profile
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  const inputs = document.querySelectorAll("input, select, textarea");
+  const data = {
+    userEmail: localStorage.getItem("userEmail") || "test@example.com",
+    firstName: inputs[0].value,
+    lastName: inputs[1].value,
+    headline: inputs[2].value,
+    location: inputs[3].value,
+    website: inputs[5].value,
+    instagram: inputs[6].value,
+    aboutMe: document.querySelector("textarea").value
+  };
+
+  try {
+    const res = await fetch("http://localhost:8080/api/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      alert("Profile Saved!");
+      window.location.href = "verify.html";
+    } else {
+      alert("Error saving profile");
+    }
+  } catch(e) {
+    console.error(e);
+  }
+});
+document.getElementById("skipBtn").addEventListener("click", () => {
+  alert("Skipped!");
+});
+</script>
+
+</body>
+</html>
+
+

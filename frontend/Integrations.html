@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Integrations Marketplace Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#167b9c",
+                        "background-light": "#ffffff",
+                        "background-dark": "#17171c",
+                        "card-light": "#f8fbfb",
+                        "card-dark": "#1e1e24",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#2d2d35",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: #167b9c15;
+            color: #167b9c;
+            border-right: 3px solid #167b9c;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }.btn-manage-hover:hover .manage-arrow {
+            transform: translateY(1px);
+        }
+        .connect-btn-loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 2s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+<aside class="w-64 border-r border-border-light dark:border-border-dark flex flex-col h-screen sticky top-0 bg-background-light dark:bg-background-dark">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">layers</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-sm font-bold leading-tight">SaaS Core</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Enterprise Hub</p>
+</div>
+</div>
+<nav class="flex-1 px-3 py-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-sm font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Team</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg active-nav" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="text-sm font-medium">Integrations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-light dark:border-border-dark space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="text-sm font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<div class="mt-4 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhP0a7U8NFLVrShTbjpO6w3ktko2r4lThvNYd6_X3jXgeX3bSLwRgwYAJCDd2r9HACr8YbYnKedeoY4uvMcwvLU97-rnY2xLdBoHnQchsIBohVjwR84flkMbmBV0hxr1MNHQnVqKjL02MY1oSByvNCIfE579dkdoeg_FJRYUsBDSjxWyRYF1LGc_AovdBSGYeXM2UtH9RHO9qIKXlQOEY_p4PsvpkvlHwdRj-StyX3C7dOHbwlr3SK3o2JMta9yurM2ZI_UwFmpPo')"></div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold truncate">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 truncate">Admin Access</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm">logout</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col">
+<header class="p-8 pb-0">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-1">
+<h2 class="text-3xl font-extrabold tracking-tight">Integrations</h2>
+<p class="text-slate-500 dark:text-slate-400 font-medium">Discover and manage 48 apps to power up your workspace</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 h-11 rounded-lg bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-[#126682] active:scale-[0.98] active:shadow-inner transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-lg group-active:rotate-90 transition-transform">add_circle</span>
+                    Request New
+                </button>
+</div>
+</div>
+</header>
+<section class="p-8">
+<div class="max-w-6xl mx-auto space-y-6">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 rounded-xl border-none bg-slate-100 dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 text-base transition-all placeholder:text-slate-400" placeholder="Search for tools, workflows, or categories..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold active:scale-95 transition-transform">All</button>
+<button class="px-5 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold transition-all active:scale-95">Productivity</button>
+<button class="px-5 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold transition-all active:scale-95">Communication</button>
+<button class="px-5 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold transition-all active:scale-95">CRM</button>
+<button class="px-5 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold transition-all active:scale-95">Analytics</button>
+<button class="px-5 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold transition-all active:scale-95">Marketing</button>
+<button class="px-5 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold transition-all active:scale-95">Dev Tools</button>
+</div>
+</div>
+</section>
+<section class="p-8 pt-0 flex-1">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none transition-all flex flex-col group relative">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Slack brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPM66FJIWRc8z77nyDGV-vVkTsSQt8_PPTArqdWr8-rhDSkno4fYqaU4Sf9Hvl2qxIlKHLfTWLiUeLxIA37Ps-MVX3tv29cCnss_4yTCTn9T6XUg5yurlkxIjvuPl8fiDi3bi6oKbMrvVfWUxWFptD8RAi3EER_lVRpCuAT6WvwcSAJ4K4b10D9NtU23FSBaoFWjdiBvwv3aDZgaNK985mVynHnDvxdOKw4xHEFLe7FphP9RexSttjal9RAJr-OZgmagKdAAFpSpU');"></div>
+</div>
+<span class="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-bold uppercase bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+                        Connected
+                    </span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Slack</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Sync notifications and team updates directly into your channels.</p>
+<button class="btn-manage-hover w-full py-2 text-xs font-bold border border-border-light dark:border-border-dark rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all flex items-center justify-center gap-1 group/btn">
+                    Manage
+                    <span class="material-symbols-outlined text-sm manage-arrow transition-transform">expand_more</span>
+</button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Google Drive brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwsn0YpskcRsm9bBGIZqgHmVD-JBVZ41vwjtVIM6mstnNHg_zctyaVZqbwTwZXOoeUlOQ9ko_2k-rUfZYvlQVEMkr4jo3_52bgI2KVcAkt4rNDQkSiiXUC2MZ7PkjHiROgxynej9E0MMTeHnvOEK98hYYIERnXe8abnNYVUdwRW9NJ5wyaUcrNaT_iz7V1U2gue81rclTIRGSD0OBoVuSGb-Aq8zTiPxUxLPQHVBiNPffhRfCGLstYye-mVaRinPG5nk0Yy9zrqAI');"></div>
+</div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">New</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Google Drive</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Centralize your file management and attach assets directly to tasks.</p>
+<button class="connect-btn-loading w-full py-2 text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 rounded-lg transition-all flex items-center justify-center gap-2 cursor-wait">
+<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span>
+                    Connecting...
+                </button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Salesforce brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkcZfE4i__rXTnpKDVSsRnbxpSkS_taeAFsUPVhUnRgHFqgE_fMGwt9EXkt0OHEIvlWi9q1V5GeXPOIXz57ow1T_RnBgbCtL_cbVz87tqo8-TQ2sFcSwYILsNgVWusCFztoSsOr8v-q0ydaGbtLhzHIXlcThn_-CN0jY1VHcvk63HsRzVOa6hZ13uRJxsZqBkTOZM6VdaBbPfJEtlrWFJWbdjGo98QYoBrcoVDj27bnkfzySQAwEfoaGRpeB7VQgh-3wC8nuuwHsY');"></div>
+</div>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Salesforce</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Keep your CRM data in perfect sync with your project timelines automatically.</p>
+<button class="w-full py-2 text-xs font-bold bg-primary text-white rounded-lg hover:bg-[#126682] hover:shadow-lg shadow-md shadow-primary/10 active:scale-[0.98] transition-all">Connect</button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Zapier brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD2oz3FQY71jjUFdA0A7-qcwzjRlPVUAlayhF0bSNDW-yYozmlqn0K0noEt6BvwIvE5gEVGQa05VUtVpXYZQbhxTUnFCAkA8hIutpH043acBNp_Yd3vx6ZUhCGOADcWLrp-eH324ki8qn82sPQV_harFojvjkq2ZM1WGitPNqWITv-zGNsL0maaKBZPU15GuH3Pfob8mW6R7WQsJLklRQVwqgYgwX5sD3BA-yBTBi9UBu3iz66aehb3r8X4DFmOUhTdjsKyUkhUb88');"></div>
+</div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">Popular</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Zapier</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Automate complex workflows across 5,000+ apps without any code.</p>
+<button class="w-full py-2 text-xs font-bold bg-primary text-white rounded-lg hover:bg-[#126682] hover:shadow-lg shadow-md shadow-primary/10 active:scale-[0.98] transition-all">Connect</button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="HubSpot brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBh2levTJ247vZBLUfpfk-DhGL4BksI_hylwKfHyzYxrDN-3v4WsmULcP2WFdkM7mUBzkecsbtGf_mSiGwxiy6sqxSPaj60LqZy-TVNfPcIWqBtQbFdf67N2kv4EzTvR_8TMThYBkUMWq--bd-0IGCYPzFSgjaxs_HC0qW_NY3Uz5KCPSBZ89Z5t0slEvl-Y0qdHoh8jWyFzBaV5qXV-b9j9UvCASfFws8hqfPY_iBWqSld4HZEN2i_jUECglFGML4HAgH3oqVKszs');"></div>
+</div>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">HubSpot</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Integrated marketing tools to track leads from first click to closed deal.</p>
+<button class="w-full py-2 text-xs font-bold bg-primary text-white rounded-lg hover:bg-[#126682] hover:shadow-lg shadow-md shadow-primary/10 active:scale-[0.98] transition-all">Connect</button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="GitHub brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9tK5rBF-WanP1MjgXEzKSLU1lhxwfTQzcUnBuBU4d0FuqmQzK40Yi2P3Y246ZKZDEpoI96pAUhiw9Tx0k2ihaWEEAjVnG-WtgVMhdh126x-mQh8UqvFtIbS3Dku0LLqFMioE5leK70oWdw_ZLrxxAYdhc0zkBYbQVOn-N2QO1AGoVN_wraTk0uwtUmNiQBwEczn2B2Har2BJ_jLMkiiX1PuwyL8VZls4KeSy6r4m_f3vrypzicwPJnmoxwlU_TyvKRO3bYTVXlaQ');"></div>
+</div>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">GitHub</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Link pull requests and commits to your project tasks automatically.</p>
+<button class="w-full py-2 text-xs font-bold bg-primary text-white rounded-lg hover:bg-[#126682] hover:shadow-lg shadow-md shadow-primary/10 active:scale-[0.98] transition-all">Connect</button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Figma brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCaYmjy4O10mTCbwjoJnHIL-EeVg7WbzWcAjRfxcoy9lY4_b9gC_F_U-u2WWsBhV7QlZHmgpUs-kIl-Kv08Oih1ePUY-Xf-vI16F7r6mkxxSrvK_L6z1039ph8mhwKUPMVZDNlF0v6_mr3fSOoRx-PSOwGdS-6RXkUnkFzlvdPmXVSmutcLSpJ_CjzOVrFOz9r2XbW7_nguiEXp0zQz72Qjl33G7bVobL4xOOjtVLDiPvbKA-FvawflokiRPsi5-LUG1PvHruX1Kz8');"></div>
+</div>
+<span class="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-bold uppercase bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+                        Connected
+                    </span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Figma</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Embed live designs and receive comment notifications in-app.</p>
+<button class="btn-manage-hover w-full py-2 text-xs font-bold border border-border-light dark:border-border-dark rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all flex items-center justify-center gap-1 group/btn">
+                    Manage
+                    <span class="material-symbols-outlined text-sm manage-arrow transition-transform">expand_more</span>
+</button>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-5 rounded-xl hover:shadow-xl transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-700 p-2 shadow-sm border border-slate-100 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Stripe brand logo icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDpN5eizH_m90lcgmNI1oCuEk6UWQWoNp9izqRO0oWUHB7pbFHeYsxPPR-27BpD968eXturvYLSTuDU4fvaXN6pDy6V0YO39z-YD_6gSiH7g4FaD5c8pkayW1OAZwogYLd2B8Oo-U_M7_-aFyTFunQgz3CpkItl-TUL-fsWIMaDRe9DH3Q8ht6y--XN8ko-WoVij4XGU5mFa9GT9DsqR0fu6cKFlgyoOg80tooxmQ5wLhE7j9sYJSETWhM-mshzm-4bHJ23AFdMZBk');"></div>
+</div>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Stripe</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6 flex-1">Monitor subscription health and transaction status within your dashboard.</p>
+<button class="w-full py-2 text-xs font-bold bg-primary text-white rounded-lg hover:bg-[#126682] hover:shadow-lg shadow-md shadow-primary/10 active:scale-[0.98] transition-all">Connect</button>
+</div>
+</div>
+</section>
+<footer class="p-8 border-t border-border-light dark:border-border-dark mt-auto">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 dark:text-slate-400">
+<p class="text-sm font-medium">Don't see your favorite tool? <a class="text-primary hover:underline hover:text-[#126682] transition-colors" href="#">Submit a request</a></p>
+<div class="flex gap-6 text-xs font-semibold uppercase tracking-widest">
+<a class="hover:text-primary transition-colors relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-primary hover:after:w-full after:transition-all" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-primary hover:after:w-full after:transition-all" href="#">Developer Portal</a>
+<a class="hover:text-primary transition-colors relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-primary hover:after:w-full after:transition-all" href="#">API Status</a>
+</div>
+</div>
+</footer>
+</main>
+
+</body></html>

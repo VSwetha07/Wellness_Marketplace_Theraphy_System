@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Symptom Checker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0b1220;color:#fff}
+
+/* LAYOUT */
+.app{display:flex;height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;
+  background:#0f172a;
+  padding:20px;
+}
+.profile{
+  display:flex;
+  gap:10px;
+  margin-bottom:30px;
+}
+.avatar{
+  width:42px;height:42px;
+  background:#e5e7eb;border-radius:50%;
+}
+.nav a{
+  display:block;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:8px;
+  text-decoration:none;
+  color:#9ca3af;
+}
+.nav a.active,.nav a:hover{
+  background:#1d4ed8;
+  color:#fff;
+}
+
+/* MAIN */
+.main{flex:1;padding:30px;overflow:auto}
+h1{margin-top:0}
+
+/* STEPS */
+.step{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:20px 0;
+}
+.progress{
+  height:6px;
+  background:#1f2937;
+  border-radius:6px;
+  flex:1;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:25%;
+  background:#3b82f6;
+  border-radius:6px;
+}
+
+/* CARD */
+.card{
+  background:#111827;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:20px;
+}
+
+/* INPUT */
+.search{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #374151;
+  background:#020617;
+  color:#fff;
+}
+
+/* CHIPS */
+.chips{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.chip{
+  padding:8px 12px;
+  border-radius:20px;
+  border:1px solid #374151;
+  cursor:pointer;
+  font-size:13px;
+}
+.chip:hover{background:#1f2937}
+
+/* SYMPTOM CARD */
+.symptom{
+  border:1px solid #1d4ed8;
+}
+.symptom-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.close{cursor:pointer;color:#9ca3af}
+
+/* SLIDER */
+.range{
+  width:100%;
+}
+
+/* BUTTONS */
+.options button{
+  background:#020617;
+  color:#fff;
+  border:1px solid #374151;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-right:6px;
+}
+.options button.active{
+  background:#1d4ed8;
+  border-color:#1d4ed8;
+}
+
+/* AI TIP */
+.tip{
+  background:#020617;
+  border-left:4px solid #3b82f6;
+  padding:12px;
+  border-radius:10px;
+  font-size:14px;
+  margin-top:10px;
+}
+
+/* FOOTER */
+.footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:30px;
+}
+.generate{
+  background:#3b82f6;
+  border:none;
+  color:#fff;
+  padding:14px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+}
+.connected{color:#22c55e;font-size:14px}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="profile">
+    <div class="avatar"></div>
+    <div>
+      <strong>Alex Morgan</strong><br>
+      <small>Pro Plan</small>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a>Dashboard</a>
+    <a class="active">Symptom Checker</a>
+    <a href="./medicalhistory.html">
+  <button>Medical History</button>
+</a>
+
+    <a>Integrations</a>
+    <a href="./settings.html">Settings</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Describe Your Symptoms</h1>
+<p>Our AI will analyze your inputs and provide personalized recommendations.</p>
+
+<div class="step">
+  <strong>Basics & Symptoms</strong>
+  <div class="progress"><span></span></div>
+  <small>STEP 1 OF 4</small>
+</div>
+
+<!-- SEARCH -->
+<div class="card">
+  <label>What are you feeling today?</label>
+  <input class="search" placeholder="e.g., severe headache, nausea since morning">
+
+  <div class="chips">
+    <div class="chip" onclick="addSymptom('Flu')">+ Flu Symptoms</div>
+    <div class="chip" onclick="addSymptom('Fatigue')">+ Fatigue</div>
+    <div class="chip" onclick="addSymptom('Migraine')">+ Migraine</div>
+    <div class="chip" onclick="addSymptom('Fever')">+ Fever</div>
+  </div>
+</div>
+
+<!-- SYMPTOM DETAILS -->
+<div id="symptoms"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    🍎 Apple Health Data <span class="connected">● Connected</span>
+  </div>
+  <button class="generate" onclick="generate()">✨ Generate Recommendations</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function addSymptom(name){
+  if(document.getElementById("symptom-"+name)) return;
+
+  document.getElementById("symptoms").innerHTML += `
+  <div class="card symptom" id="symptom-${name}">
+    <div class="symptom-header">
+      <strong>${name}</strong>
+      <span class="close" onclick="removeSymptom('${name}')">✖</span>
+    </div>
+
+    <p>Intensity</p>
+    <input type="range" min="1" max="10" value="5" class="range"
+      oninput="this.nextElementSibling.innerText='Moderate ('+this.value+'/10)'">
+    <div>Moderate (5/10)</div>
+
+    <p>How long?</p>
+    <div class="options">
+      <button onclick="selectOption(this)">Just started</button>
+      <button class="active" onclick="selectOption(this)">2–3 Days</button>
+      <button onclick="selectOption(this)">1 Week+</button>
+    </div>
+
+    <div class="tip">
+      AI Tip: This information helps distinguish symptom severity and possible causes.
+    </div>
+  </div>
+  `;
+}
+
+function removeSymptom(name){
+  document.getElementById("symptom-"+name).remove();
+}
+
+function selectOption(btn){
+  btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function generate(){
+  alert("AI recommendations generated based on your symptoms.");
+}
+</script>
+
+</body>
+</html>

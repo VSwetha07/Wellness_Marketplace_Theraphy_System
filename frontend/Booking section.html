@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Therapy Booking</title>
+<style>
+
+body{
+  background:#071a12;
+  color:white;
+  font-family:Arial;
+}
+
+.container{
+  width:80%;
+  margin:auto;
+  margin-top:20px;
+}
+
+.card{
+  background:#0c2c20;
+  border-radius:15px;
+  padding:20px;
+  margin-top:10px;
+}
+
+/* Title */
+h2{
+  margin:5px 0;
+}
+
+/* Therapist Buttons */
+.therapist-btn,
+.time-btn,
+.mode-btn,
+.pay-btn{
+  padding:10px 20px;
+  border-radius:10px;
+  border:1px solid #1aff7a;
+  background:#0b3b28;
+  cursor:pointer;
+  margin-right:10px;
+  color:white;
+}
+
+.active{
+  background:#1aff7a;
+  color:black;
+  font-weight:bold;
+}
+
+/* Input Fields */
+input, textarea{
+  width:90%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+
+/* Confirm Button */
+.confirm{
+  background:#1aff7a;
+  color:black;
+  font-size:18px;
+  padding:12px 25px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+}
+
+.success{
+  background:#1aff7a;
+  color:black;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Book Your Session</h1>
+
+<!-- SUCCESS MESSAGE -->
+<div id="success" class="success">
+  Booking Confirmed Successfully 🎉<br>
+  Redirecting to products...
+</div>
+
+<!-- 1 Therapist -->
+<div class="card">
+<h2>1. Choose Your Therapist</h2>
+
+<button class="therapist-btn" onclick="selectTherapist(this)">Dr. Sarah</button>
+<button class="therapist-btn" onclick="selectTherapist(this)">Dr. Mark</button>
+<button class="therapist-btn" onclick="selectTherapist(this)">Dr. Emily</button>
+<button class="therapist-btn" onclick="selectTherapist(this)">Dr. Michael</button>
+</div>
+
+<!-- 2 Date & Time -->
+<div class="card">
+<h2>2. Select Date & Time</h2>
+
+<input type="date" id="date">
+
+<br><br>
+
+<button class="time-btn" onclick="selectTime(this)">09:00 AM</button>
+<button class="time-btn" onclick="selectTime(this)">10:30 AM</button>
+<button class="time-btn" onclick="selectTime(this)">04:00 PM</button>
+</div>
+
+<!-- 3 Your Information -->
+<div class="card">
+<h2>3. Your Information</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+<br>
+<input type="email" id="email" placeholder="Email Address">
+
+<br><br>
+
+<button class="mode-btn" onclick="selectMode(this)">Online</button>
+<button class="mode-btn" onclick="selectMode(this)">Offline</button>
+
+<br><br>
+
+<textarea id="notes" placeholder="Notes (optional)"></textarea>
+</div>
+
+<!-- Payment -->
+<div class="card">
+<h2>4. Payment Details</h2>
+
+<button class="pay-btn" onclick="selectPay(this)">Credit Card</button>
+<button class="pay-btn" onclick="selectPay(this)">UPI</button>
+<button class="pay-btn" onclick="selectPay(this)">Wallet</button>
+
+<br><br>
+
+<input type="text" placeholder="Card / UPI / Wallet ID">
+<input type="text" placeholder="CVV / Security Code">
+
+</div>
+
+<br>
+
+<button class="confirm" onclick="confirmBooking()">Confirm Booking</button>
+
+</div>
+
+<script>
+
+function clearActive(cls){
+  document.querySelectorAll(cls).forEach(btn=>btn.classList.remove("active"));
+}
+
+function selectTherapist(btn){
+  clearActive(".therapist-btn");
+  btn.classList.add("active");
+}
+
+function selectTime(btn){
+  clearActive(".time-btn");
+  btn.classList.add("active");
+}
+
+function selectMode(btn){
+  clearActive(".mode-btn");
+  btn.classList.add("active");
+}
+
+function selectPay(btn){
+  clearActive(".pay-btn");
+  btn.classList.add("active");
+}
+
+async function confirmBooking(){
+  const therapistBtn = document.querySelector(".therapist-btn.active");
+  const timeBtn = document.querySelector(".time-btn.active");
+  const modeBtn = document.querySelector(".mode-btn.active");
+  const payBtn = document.querySelector(".pay-btn.active");
+  
+  const therapist = therapistBtn ? therapistBtn.innerText : "";
+  const time = timeBtn ? timeBtn.innerText : "";
+  const mode = modeBtn ? modeBtn.innerText : "";
+  const paymentMethod = payBtn ? payBtn.innerText : "";
+  
+  const date = document.getElementById("date").value;
+  const customerName = document.getElementById("name").value.trim();
+  const customerEmail = document.getElementById("email").value.trim();
+  const notes = document.getElementById("notes").value.trim();
+
+  if (!therapist || !time || !date || !customerName || !customerEmail || !mode || !paymentMethod) {
+    alert("Please fill all required fields and make selections.");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:8080/api/booking", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        therapist, date, time, customerName, customerEmail, mode, notes, paymentMethod
+      })
+    });
+
+    if (response.ok) {
+      document.getElementById("success").style.display="block";
+      window.scrollTo(0,0);
+
+      // 🔁 AUTO REDIRECT TO PRODUCT PAGE
+      setTimeout(() => {
+        window.location.href = "product.html";
+      }, 2500);
+    } else {
+      alert("Failed to confirm booking.");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error connecting to server.");
+  }
+}
+
+</script>
+
+</body>
+</html>
+

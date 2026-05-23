@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Q&A</title>
+<style>
+body{
+font-family:Arial;
+background:#f4f8fb;
+margin:0;
+}
+.header{
+background:#fff;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #ddd;
+}
+.header h2{color:#27ae60;margin:0;}
+.container{
+width:85%;
+margin:20px auto;
+display:grid;
+grid-template-columns:70% 28%;
+gap:20px;
+}
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+margin-bottom:12px;
+}
+.top{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:14px;
+}
+.top img{
+width:40px;height:40px;border-radius:50%;
+}
+.badge{
+background:#daf5e4;
+color:#27ae60;
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+}
+.title{
+font-size:18px;
+margin:10px 0;
+font-weight:bold;
+}
+.tags span{
+background:#e8f5ff;
+padding:4px 8px;
+margin-right:5px;
+border-radius:20px;
+font-size:12px;
+color:#27ae60;
+}
+.actions{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+button{
+padding:6px 12px;
+border-radius:20px;
+border:none;
+cursor:pointer;
+}
+.like{background:#eaf8ed}
+.reply{background:#ddf1ff}
+.searchBox{
+padding:10px;
+width:90%;
+border-radius:20px;
+border:1px solid #ccc;
+}
+.tabs button{
+padding:6px 15px;
+margin-right:5px;
+border-radius:20px;
+border:1px solid #27ae60;
+background:white;
+cursor:pointer;
+}
+.tabs .active{
+background:#27ae60;
+color:white;
+}
+.sidebar .card{margin-bottom:15px;}
+.askbtn{
+background:#27ae60;color:white;
+float:right;
+}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>Community Q&A</h2>
+<button class="askbtn" onclick="showAsk()">Ask a Question</button>
+</div>
+
+<div class="container">
+
+<!-- LEFT SECTION -->
+<div>
+<input type="text" placeholder="Search questions..." class="searchBox" onkeyup="searchQuestions()">
+
+<div class="tabs">
+<button onclick="filterTab('newest')" class="active">Newest</button>
+<button onclick="filterTab('upvote')">Most Upvoted</button>
+<button onclick="filterTab('unanswered')">Unanswered</button>
+</div>
+
+<div id="posts">
+<!-- Posts will be injected here -->
+</div>
+</div>
+
+
+<!-- RIGHT SIDEBAR -->
+<div class="sidebar">
+<div class="card">
+<h3>Community First</h3>
+<ul>
+<li>Be kind & respectful</li>
+<li>Share experience</li>
+<li>No medical advice</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Trending Topics</h3>
+<p>#MentalHealth #Immunity #Yoga</p>
+</div>
+
+<div class="card">
+<h3>Product Spotlight</h3>
+<p><b>20% OFF Magnesium Glycinate</b></p>
+<button>Shop Now</button>
+</div>
+</div>
+</div>
+
+<!-- ASK QUESTION POPUP -->
+<div id="askBox" class="card hidden" style="position:fixed;top:20%;left:30%;width:40%;">
+<h3>Ask a Question</h3>
+<input id="qText" style="width:100%;padding:8px" placeholder="Type your question...">
+<br><br>
+<button onclick="addQuestion()">Post</button>
+<button onclick="hideAsk()">Cancel</button>
+</div>
+
+<script>
+let allPosts = [];
+
+async function loadPosts() {
+  try {
+    const response = await fetch("http://localhost:8080/api/community/posts");
+    allPosts = await response.json();
+    renderPosts(allPosts);
+  } catch (err) {
+    console.error("Failed to load posts", err);
+  }
+}
+
+function renderPosts(posts) {
+  const container = document.getElementById("posts");
+  container.innerHTML = "";
+  posts.forEach(post => {
+    const postDiv = document.createElement("div");
+    postDiv.className = "card post";
+    postDiv.dataset.upvotes = post.upvotes;
+    postDiv.dataset.answers = post.replies ? post.replies.length : 0;
+    
+    let tagsHTML = "";
+    if (post.tags) {
+      post.tags.forEach(t => tagsHTML += `<span>#${t}</span>`);
+    }
+
+    postDiv.innerHTML = `
+      <div class="top"><img src="https://ui-avatars.com/api/?name=${post.author}"><b>${post.author}</b><span class="badge">Member</span></div>
+      <div class="title">${post.content}</div>
+      <div class="tags">${tagsHTML}</div>
+      <div class="actions">
+        <button class="like" onclick="like('${post._id}', this)">👍 <span>${post.upvotes}</span></button>
+        <button class="reply" onclick="reply('${post._id}')">Reply</button>
+      </div>
+    `;
+    container.appendChild(postDiv);
+  });
+}
+
+async function like(id, btn){
+  try {
+    const res = await fetch(`http://localhost:8080/api/community/posts/${id}/like`, { method: "POST" });
+    if(res.ok) {
+      let countSpan = btn.querySelector("span");
+      countSpan.innerText = parseInt(countSpan.innerText) + 1;
+    }
+  } catch(err) {
+    console.error(err);
+  }
+}
+
+function reply(id){
+  alert("Reply feature ready for linking to backend.");
+}
+
+function searchQuestions(){
+  let input=document.querySelector(".searchBox").value.toLowerCase();
+  let filtered = allPosts.filter(post => post.content.toLowerCase().includes(input));
+  renderPosts(filtered);
+}
+
+function filterTab(type){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+
+  let sortedPosts = [...allPosts];
+  if(type==="upvote"){
+    sortedPosts.sort((a,b)=>b.upvotes - a.upvotes)
+  }
+  if(type==="unanswered"){
+    sortedPosts = sortedPosts.filter(p => !p.replies || p.replies.length === 0);
+  }
+  renderPosts(sortedPosts);
+}
+
+function showAsk(){document.getElementById("askBox").classList.remove("hidden")}
+function hideAsk(){document.getElementById("askBox").classList.add("hidden")}
+
+async function addQuestion(){
+  let txt=document.getElementById("qText").value;
+  if(txt==="")return;
+  
+  // Get email from storage if available, else anonymous
+  const authorEmail = localStorage.getItem("userEmail") || "Anonymous";
+
+  try {
+    const res = await fetch("http://localhost:8080/api/community/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        author: authorEmail,
+        content: txt,
+        tags: ["New"]
+      })
+    });
+    if (res.ok) {
+      hideAsk();
+      document.getElementById("qText").value = "";
+      loadPosts(); // Reload from backend
+    }
+  } catch (err) {
+    console.error("Error asking question", err);
+  }
+}
+
+// Initial load
+window.onload = loadPosts;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Therapy Wellness Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#7C3AED", // Modern Violet
+              "background-light": "#F8FAFC",
+              "background-dark": "#0F172A",
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #334155;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden md:flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<span class="text-xl font-bold tracking-tight">SereneMind</span>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 rounded-xl font-medium transition-all" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+Profile
+</a>
+                    
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="verify.html">
+<span class="material-symbols-outlined">verified</span>
+Verification
+</a>
+
+
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="Booking section.html">
+<span class="material-symbols-outlined">event</span>
+Booking section
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="product.html">
+<span class="material-symbols-outlined"></span>
+Product
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="About.html">
+<span class="material-symbols-outlined">info</span>
+About
+</a>
+<div class="flex items-center gap-4 ml-4">
+
+</nav>
+<div class="p-6 mt-auto border-t border-slate-200 dark:border-slate-800">
+<div class="bg-primary/5 dark:bg-primary/10 rounded-2xl p-4 text-center">
+<p class="text-xs font-semibold text-primary mb-2 uppercase tracking-wider">Premium Access</p>
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Get unlimited sessions and premium tools.</p>
+<button class="w-full py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity">Upgrade</button>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<header class="h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between z-10">
+<div class="flex-1 max-w-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-2xl pl-10 py-2.5 focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Search sessions, resources, or products..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<a href="login.html">
+<button class="px-5 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:opacity-90 transition">
+Login
+</button>
+</a>
+
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-800">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold">Dr. Sarah Wilson</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Clinical Psychologist</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwcfNWk2m6V34q5SgZ_cGrBslK20jMUsY92fr0Kmv2qPJl2Gul1JUeFEMTyeHVPQw-O6TLj1TDSkuZp78nW74tO6e0LF6gqTlgEci422hNtRetkOrRSAQzSBIRrUgUvfezKqifbFzl0gnnLRD7-RHn-QtnhYe1tkzLrkG6eVWfL1q90WeWynGSv7hVqdjdiMuXtx3w1Cm5QlgAcx1tY5JFDLyoJXQ9fxSzCG_seyfL97a3vDNS-0Qu7oASsv6OE1zKCPuM1VljdRm-"/>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="max-w-7xl mx-auto space-y-8">
+<section class="relative bg-gradient-to-r from-violet-600 to-indigo-600 rounded-[32px] p-8 md:p-12 overflow-hidden shadow-xl shadow-primary/20">
+<div class="relative z-10 max-w-lg">
+<h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Hello ! </h1>
+<p class="text-indigo-100 text-lg mb-8 leading-relaxed">Your healing journey is a marathon, not a sprint. Take a deep breath and see what's planned for today.</p>
+<div class="flex gap-3">
+<button class="px-6 py-3 bg-white text-primary rounded-xl font-bold shadow-sm hover:bg-indigo-50 transition-colors">View Schedule</button>
+<button class="px-6 py-3 bg-white/20 text-white backdrop-blur-md border border-white/30 rounded-xl font-bold hover:bg-white/30 transition-colors">Session Tips</button>
+</div>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/3 opacity-20 pointer-events-none hidden lg:block">
+<img alt="Abstract background" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH2u1LmdmBYOZmjKp_hFQD-j8AdsIdWb5SI-fyrbJh2YRjaOixgnaJQvZ6SH360jhtvXMik1tAYRg-L5WptnkoihlL6uE_vyARVkhnqfJxp-R7DmBs2ERggnUCBPv-pWm_EG_SN-jlXSWHiY5GkEjPxhUN5SKt84abwKu5jcFGNy3GR3Nn4pupBQTDu1MOnWZrwKiof4kwu_ho0rutYf3urNymO84izPlBz_4GH8cdJPZSTlc02xym1gSj2j5nYCM-4zgGiSsuHQRf"/>
+</div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-10 -top-10 w-40 h-40 bg-indigo-400/20 rounded-full blur-2xl"></div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 p-8 rounded-[32px] border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-xl font-bold">Wellness Progress</h2>
+<p class="text-sm text-slate-500">Track your mental health journey</p>
+</div>
+<select class="bg-slate-50 dark:bg-slate-800 border-none text-sm font-medium rounded-xl px-4 py-2 ring-1 ring-slate-200 dark:ring-slate-700">
+<option>Last 7 days</option>
+<option>Monthly</option>
+</select>
+</div>
+<div class="relative h-64 w-full">
+<div class="absolute inset-0 flex items-end justify-between gap-2 px-2">
+<div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-[40%] group relative">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">40%</div>
+</div>
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-lg h-[65%] group relative"></div>
+<div class="w-full bg-primary/30 dark:bg-primary/20 rounded-t-lg h-[45%] group relative"></div>
+<div class="w-full bg-primary/40 dark:bg-primary/30 rounded-t-lg h-[80%] group relative"></div>
+<div class="w-full bg-primary/50 dark:bg-primary/40 rounded-t-lg h-[60%] group relative"></div>
+<div class="w-full bg-primary/60 dark:bg-primary/50 rounded-t-lg h-[95%] group relative"></div>
+<div class="w-full bg-primary rounded-t-lg h-[75%] group relative"></div>
+</div>
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-slate-100 dark:border-slate-800 w-full h-px"></div>
+<div class="border-t border-slate-100 dark:border-slate-800 w-full h-px"></div>
+<div class="border-t border-slate-100 dark:border-slate-800 w-full h-px"></div>
+<div class="border-t border-slate-100 dark:border-slate-800 w-full h-px"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-xs text-slate-400 font-medium">Mon</span>
+<span class="text-xs text-slate-400 font-medium">Tue</span>
+<span class="text-xs text-slate-400 font-medium">Wed</span>
+<span class="text-xs text-slate-400 font-medium">Thu</span>
+<span class="text-xs text-slate-400 font-medium">Fri</span>
+<span class="text-xs text-slate-400 font-medium">Sat</span>
+<span class="text-xs text-slate-400 font-medium">Sun</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-[32px] border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold">Upcoming Sessions</h2>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View all</a>
+</div>
+<div class="space-y-6 flex-1">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-2xl flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+<span class="text-xs font-bold leading-none">12</span>
+<span class="text-[10px] font-medium uppercase">May</span>
+</div>
+<div class="min-w-0">
+<h4 class="text-sm font-bold truncate">Mindfulness Meditation</h4>
+<p class="text-xs text-slate-500">10:00 AM - 11:30 AM</p>
+</div>
+<button class="ml-auto w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-sm">video_call</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-purple-50 dark:bg-purple-900/20 rounded-2xl flex flex-col items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
+<span class="text-xs font-bold leading-none">15</span>
+<span class="text-[10px] font-medium uppercase">May</span>
+</div>
+<div class="min-w-0">
+<h4 class="text-sm font-bold truncate">Group Therapy</h4>
+<p class="text-xs text-slate-500">02:00 PM - 03:00 PM</p>
+</div>
+<button class="ml-auto w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-sm">person</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-teal-50 dark:bg-teal-900/20 rounded-2xl flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+<span class="text-xs font-bold leading-none">18</span>
+<span class="text-[10px] font-medium uppercase">May</span>
+</div>
+<div class="min-w-0">
+<h4 class="text-sm font-bold truncate">Individual Counseling</h4>
+<p class="text-xs text-slate-500">09:00 AM - 10:00 AM</p>
+</div>
+<button class="ml-auto w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-sm">video_call</span>
+</button>
+</div>
+</div>
+<a href="Booking section.html">
+<button class="mt-8 w-full py-4 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-slate-400 text-sm font-semibold hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+
+<span class="material-symbols-outlined text-base">add</span>
+
+Book New Session
+
+</button>
+</a>
+</div>
+</div>
+<section class="pb-12">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-bold">Recommended for You</h2>
+<p class="text-slate-500">Curated products to enhance your wellness journey</p>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group bg-white dark:bg-slate-900 rounded-[24px] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img alt="Essential Oils" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUKWDqTV9qTzMLJYGy_m19e1WgAGUaJSiF-KNBCPV3bEygSHFw_K5bMytWlVSd4pj5KSPrM3PMfZwbB3Fl9ggh1J07nqZ1I6we_7Wu9xnU0sc467RUBkm27wI6C3rqg2wyobh2H212JhwnxqsTCLXFtvWJQsPPLhUY1jdCt00qDaQNpb0ekpciDmJacG41tP2maSkm9DSD3dY0y-V0iDcUMBokkGGfUc80R_bAvyMspunh5b2cGaX50VJ-ErwO2jfcFmcdMGWGR3r8"/>
+<span class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Aromatherapy</span>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 mb-1">Calm Mist Essential Oils</h3>
+<p class="text-slate-500 text-xs mb-4">Pure lavender &amp; chamomile blend</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-bold">$24.00</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-xl transition-all">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-slate-900 rounded-[24px] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img alt="Guided Journal" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBilFqm-ZW2h_BAyQNHbdi_lieGkUgNXG7Fi3__yRlNeovhof3u3N6lDmSVAo0qR-B_aU9X_iVz5udEl3XP1h7a4ym2O4ojY8KPELUXkLbzN-lNpSa9tTD0pKTjMDsNP4jfc3yWiUBUS4lJyLII4FSnY4DXD7pi1DVwyhK-a6BDItGH9bFbAppvse6ZfxkuAj7nuCRh18-v88etjypGayVd_fIyqUIaX0nCfTJeiLl4S3rQ21DFJNqNLaHWmWyBKdn5GcFeWV5XyN9z"/>
+<span class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Self-Care</span>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 mb-1">90-Day Mindful Journal</h3>
+<p class="text-slate-500 text-xs mb-4">Hardcover with daily prompts</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-bold">$18.50</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-xl transition-all">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-slate-900 rounded-[24px] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img alt="Weighted Blanket" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVCa8zVfdCKnoA89uQD9jHhkjp2-XWj9DO8qx1Y4bBpKzsPLWa8BnoYaie_orBZdMMaMfuYo4MrOsk4esBol5qjaj8FjIHN5rTdla44D2aGs7da_kKmCB1vJwSk-yl7TAYh6cqvrJIKWAtoH9zcxlyqGEEE7_abMLIaO5_Akt91jhergnHFwBeyVDA-gHYtNGDYT-pW05CjXyVnBSapk6P5kgssWG8SG-8DBUAg3cBZsltago-vA4o4M_qrUK0MK1sQ8b0bTSp99eU"/>
+<span class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Sleep Aid</span>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 mb-1">Deep Pressure Blanket</h3>
+<p class="text-slate-500 text-xs mb-4">15lb organic cotton weighted</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-bold">$120.00</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-xl transition-all">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-slate-900 rounded-[24px] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img alt="Meditation App" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzPQomB53Wt5smziY-ZX76sEyYDnxwuaRVqo4-ulJFHyUlFMYrBM8kk5q7ZBtVNa2dE3xhzO33lzLUmDoDwSieO7Iyl2JEBRp_IqEAEb0ebV2vn9gXZ2SOw5tL_6qEpKwsaSDQxJrUL2f7vaWUr8t3IVgEwAdf4WUMUoyiiuseiPSdTJ3bTzGazUGbnb108zImaRigPIzCAeNKQIKCJfyUQC0yR40dnAEufV77YA4Wh8sKU_gLuHjx-zR8rm3ZSu-w2emwz5OaYbCB"/>
+<span class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Digital</span>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 mb-1">Premium Serenity App</h3>
+<p class="text-slate-500 text-xs mb-4">1-year premium subscription</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-bold">$59.99</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-xl transition-all">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-medium">Book</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-white rounded-2xl shadow-lg shadow-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Store</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+
+</body></html>
+

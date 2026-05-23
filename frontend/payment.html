@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Secure Checkout | Wellness Therapy</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#11d452",
+        phonepe: "#5f259f"
+      },
+      fontFamily: {
+        display: ["Manrope", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+</head>
+
+<body class="bg-slate-100 font-display min-h-screen">
+
+<div class="min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="flex items-center justify-between border-b px-6 lg:px-40 py-4 bg-white">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+    <h2 class="text-xl font-extrabold">Wellness Therapy</h2>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex-1 px-4 md:px-10 lg:px-40 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-[1000px] mx-auto">
+
+<!-- LEFT COLUMN -->
+<div class="lg:col-span-7">
+<div class="bg-white p-6 rounded-xl border">
+
+<h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+  <span class="material-symbols-outlined text-primary">lock</span>
+  Payment Information
+</h3>
+
+<!-- QUICK PAY BUTTONS -->
+<div class="grid grid-cols-2 gap-4 mb-6">
+
+<!-- GOOGLE PAY -->
+<button id="googlePayBtn" type="button"
+class="flex items-center justify-center gap-3 py-3 rounded-lg border hover:border-primary hover:bg-primary/5 transition">
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg"
+     alt="Google Pay"
+     class="h-6 object-contain">
+<span class="font-bold"></span>
+</button>
+
+<!-- PHONEPE -->
+<button id="phonePeBtn" type="button"
+class="flex items-center justify-center gap-3 py-3 rounded-lg border hover:border-phonepe hover:bg-purple-50 transition">
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/PhonePe_Logo.svg"
+       alt=""
+       class="h-5 object-contain">
+
+  <span class="font-bold text-phonepe">phone pe</span>
+</button>
+
+</div>
+
+<hr class="my-4">
+
+<!-- CARD PAYMENT FORM -->
+<form id="paymentForm" class="space-y-4">
+
+<input required class="w-full rounded-lg border p-3" placeholder="Name on Card">
+<input required class="w-full rounded-lg border p-3" placeholder="Card Number">
+
+<div class="grid grid-cols-2 gap-4">
+<input required class="rounded-lg border p-3" placeholder="MM / YY">
+<input required class="rounded-lg border p-3" placeholder="CVV">
+</div>
+
+<button type="submit"
+class="mt-6 w-full bg-primary py-4 rounded-xl font-bold text-black">
+Complete Payment
+</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- RIGHT COLUMN -->
+<div class="lg:col-span-5">
+<div class="bg-white p-6 rounded-xl border sticky top-8">
+<h3 class="font-bold mb-4">Session Summary</h3>
+<p>1-Hour Individual Therapy Session</p>
+<p class="text-primary font-bold mt-4 text-2xl">Confirmed</p>
+</div>
+</div>
+
+</div>
+</main>
+
+<footer class="text-center py-6 text-xs text-slate-400 border-t">
+© 2023 Wellness Therapy Services
+</footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+/* Google Pay redirect */
+document.getElementById("googlePayBtn").onclick = () => {
+  window.location.href = "https://pay.google.com/";
+};
+
+/* PhonePe redirect */
+document.getElementById("phonePeBtn").onclick = () => {
+  window.location.href = "https://www.phonepe.com/";
+};
+
+/* Card payment submit */
+document.getElementById("paymentForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Payment Successful 🎉");
+});
+</script>
+
+</body>
+</html>
