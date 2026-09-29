@@ -1,9 +1,9 @@
 package com.wellness.therapy.repository;
 
 import com.wellness.therapy.model.Profile;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
-public interface ProfileRepository extends MongoRepository<Profile, String> {
+public interface ProfileRepository extends JpaRepository<Profile, Long> {
     Optional<Profile> findByUserEmail(String userEmail);
 }

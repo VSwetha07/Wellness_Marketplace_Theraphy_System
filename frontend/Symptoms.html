@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -153,6 +153,7 @@ h1{margin-top:0}
 }
 .connected{color:#22c55e;font-size:14px}
 </style>
+  <script src="toast.js"></script>
 </head>
 
 <body>
@@ -170,14 +171,11 @@ h1{margin-top:0}
   </div>
 
   <div class="nav">
-    <a>Dashboard</a>
-    <a class="active">Symptom Checker</a>
-    <a href="./medicalhistory.html">
-  <button>Medical History</button>
-</a>
-
-    <a>Integrations</a>
-    <a href="./settings.html">Settings</a>
+    <a href="Dashboard.html">Dashboard</a>
+    <a class="active" href="Symptoms.html">Symptom Checker</a>
+    <a href="Medicalhistory.html">Medical History</a>
+    <a href="Integrations.html">Integrations</a>
+    <a href="Settings.html">Settings</a>
   </div>
 </div>
 
@@ -260,8 +258,36 @@ function selectOption(btn){
 }
 
 function generate(){
-  alert("AI recommendations generated based on your symptoms.");
+  const symptomCards = document.querySelectorAll("#symptoms .symptom");
+  if (symptomCards.length === 0) {
+    alert("Please select or add at least one symptom from the list above first.");
+    return;
+  }
+
+  const symptomsList = [];
+  symptomCards.forEach(card => {
+    const name = card.querySelector("strong")?.innerText;
+    const intensity = card.querySelector(".range")?.value;
+    symptomsList.push(`${name} (Intensity: ${intensity}/10)`);
+  });
+
+  const message = `✨ AI Analysis Complete:\n\nIdentified Symptoms: ${symptomsList.join(", ")}\n\nRecommendation: Rest adequately, maintain good hydration, and monitor vital signs.\n\nWould you like to book a 1-on-1 therapy consultation now?`;
+  if (confirm(message)) {
+    window.location.href = "Booking section.html";
+  }
 }
+
+// Add symptom on typing in search box and pressing Enter
+document.querySelector(".search")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const val = e.target.value.trim();
+    if (val) {
+      addSymptom(val);
+      e.target.value = "";
+    }
+  }
+});
 </script>
 
 </body>

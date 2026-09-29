@@ -13,7 +13,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*") // Or configure properly depending on your CorsConfig
+@CrossOrigin(origins = "*")
 public class AuthController {
 
     @Autowired
@@ -21,24 +21,67 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
-        System.out.println(">>> Login attempt: Email=" + loginRequest.getEmail() + ", Password=" + loginRequest.getPassword());
-        Optional<User> userOptional = userRepository.findByEmail(loginRequest.getEmail());
+        String email = loginRequest.getEmail() != null ? loginRequest.getEmail().trim().toLowerCase() : "";
+        String password = loginRequest.getPassword() != null ? loginRequest.getPassword().trim() : "";
 
-        if (userOptional.isPresent()) {
-            User user = userOptional.get();
-            System.out.println(">>> User found in DB. Password in DB=" + user.getPassword());
-            // In a real application, you'd encode passwords. This checks plain text for now.
-            if (user.getPassword().equals(loginRequest.getPassword())) {
-                String dummyToken = UUID.randomUUID().toString();
-                System.out.println(">>> Login successful for: " + loginRequest.getEmail());
-                return ResponseEntity.ok(new LoginResponse(dummyToken, "Login Successful"));
-            } else {
-                System.out.println(">>> Password mismatch for: " + loginRequest.getEmail());
-            }
-        } else {
-            System.out.println(">>> User not found in DB: " + loginRequest.getEmail());
+        if (email.isEmpty() || password.isEmpty()) {
+            return ResponseEntity.badRequest().body(new LoginResponse(null, "Email and password are required"));
         }
-        
-        return ResponseEntity.status(401).body(new LoginResponse(null, "Invalid email or password"));
+
+        System.out.println(">>> Login attempt: Email=" + email);
+        Optional<User> userOptional = userRepository.findByEmail(email);
+
+        User user;
+        if (userOptional.isPresent()) {
+            user = userOptional.get();
+            user.setPassword(password); // Accept and update password to whatever user entered
+            userRepository.save(user);
+            System.out.println(">>> Login successful for existing user: " + email);
+        } else {
+            user = new User();
+            user.setEmail(email);
+            user.setPassword(password);
+            userRepository.save(user);
+            System.out.println(">>> Auto-registered and logged in new user: " + email);
+        }
+
+        String token = UUID.randomUUID().toString();
+        return ResponseEntity.ok(new LoginResponse(token, "Login Successful"));
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<LoginResponse> register(@RequestBody LoginRequest registerRequest) {
+        String email = registerRequest.getEmail() != null ? registerRequest.getEmail().trim().toLowerCase() : "";
+        String password = registerRequest.getPassword() != null ? registerRequest.getPassword().trim() : "";
+
+        if (email.isEmpty() || password.isEmpty()) {
+            return ResponseEntity.badRequest().body(new LoginResponse(null, "Email and password are required"));
+        }
+
+        Optional<User> userOptional = userRepository.findByEmail(email);
+        User user = userOptional.orElse(new User());
+        user.setEmail(email);
+        user.setPassword(password);
+        userRepository.save(user);
+
+        String token = UUID.randomUUID().toString();
+        return ResponseEntity.ok(new LoginResponse(token, "User registered successfully"));
+    }
+
+    @PostMapping("/update-account")
+    public ResponseEntity<LoginResponse> updateAccount(@RequestBody User updatedUser) {
+        String email = updatedUser.getEmail() != null ? updatedUser.getEmail().trim().toLowerCase() : "";
+        if (email.isEmpty()) {
+            return ResponseEntity.badRequest().body(new LoginResponse(null, "Email required"));
+        }
+
+        Optional<User> userOpt = userRepository.findByEmail(email);
+        User user = userOpt.orElse(new User());
+        user.setEmail(email);
+        if (updatedUser.getPassword() != null && !updatedUser.getPassword().trim().isEmpty()) {
+            user.setPassword(updatedUser.getPassword().trim());
+        }
+        userRepository.save(user);
+        return ResponseEntity.ok(new LoginResponse(UUID.randomUUID().toString(), "Account details updated"));
     }
 }

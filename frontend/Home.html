@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -83,6 +83,7 @@ input[type=checkbox]{accent-color:#22c55e}
 .detailsBox h4{color:#38bdf8;margin:6px 0}
 .detailsBox ul{padding-left:18px;margin:6px 0}
 </style>
+  <script src="toast.js"></script>
 </head>
 
 <body>
@@ -91,24 +92,21 @@ input[type=checkbox]{accent-color:#22c55e}
 
 <!-- SIDEBAR -->
 <div class="sidebar">
-  <div class="logo">🩺 <span>Health AI<br><small></small></span></div>
+  <div class="logo cursor-pointer" onclick="window.location.href='Dashboard.html'">🩺 <span>Health AI<br><small></small></span></div>
 
   <div class="nav">
-    <a onclick="goPage('index.html')">🏠 Home</a>
-<a href="./symptoms.html">🩹 Symptoms</a>
-<a href="./Medicine.html">💊 Medicine</a>
-<a href="global health.html">🌍 Global Health</a>
-
-
-<a href="fitness.html">🏃 Fitness</a>
-<a href="./settings.html">⚙ Settings</a>
-
-
+    <a class="active" href="Home.html">🏠 Home</a>
+    <a href="Symptoms.html">🩹 Symptoms</a>
+    <a href="Medicine.html">💊 Medicine</a>
+    <a href="Global Health.html">🌍 Global Health</a>
+    <a href="Fitness.html">🏃 Fitness</a>
+    <a href="Dashboard.html">📊 Dashboard</a>
+    <a href="Settings.html">⚙ Settings</a>
   </div>
 
   <div class="footer">
     🔒 Data Encrypted<br><br>
-    Alex Morgan<br>Basic Plan
+    <span id="sidebarUserName">User Account</span><br>Active Plan
   </div>
 </div>
 
@@ -117,10 +115,10 @@ input[type=checkbox]{accent-color:#22c55e}
 
 <div class="topbar">
   <div>
-    <h1>Welcome Back! Alex</h1>
+    <h1 id="welcomeTitle">Welcome Back!</h1>
     <p>Your health pulse is strong. No major anomalies detected today.</p>
   </div>
-  <button class="btn">➕ Log Symptom</button>
+  <button class="btn" onclick="window.location.href='Symptoms.html'">➕ Log Symptom</button>
 </div>
 
 <div class="grid">
@@ -283,6 +281,27 @@ function toggleDetails(){
   const box = document.getElementById("hydrationDetails");
   box.style.display = box.style.display === "block" ? "none" : "block";
 }
+
+window.addEventListener("DOMContentLoaded", async () => {
+  const email = localStorage.getItem("userEmail");
+  if (email) {
+    const fallbackName = email.split('@')[0];
+    const nameFormatted = fallbackName.charAt(0).toUpperCase() + fallbackName.slice(1);
+    document.getElementById("welcomeTitle").innerText = `Welcome Back! ${nameFormatted}`;
+    document.getElementById("sidebarUserName").innerText = nameFormatted;
+
+    try {
+      const res = await fetch(`http://localhost:8080/api/profile/${encodeURIComponent(email)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.firstName) {
+          document.getElementById("welcomeTitle").innerText = `Welcome Back! ${data.firstName}`;
+          document.getElementById("sidebarUserName").innerText = `${data.firstName} ${data.lastName || ""}`.trim();
+        }
+      }
+    } catch(e) {}
+  }
+});
 </script>
 
 </body>

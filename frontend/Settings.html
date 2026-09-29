@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -40,13 +40,14 @@ input[type="text"], input[type="password"] {
     border: 1px solid #ccc; border-radius: 0.5rem; padding: 4px 8px; width: 100%;
 }
 </style>
+  <script src="toast.js"></script>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
 <div class="relative flex h-auto min-h-screen w-full flex-col max-w-[480px] mx-auto bg-background-light dark:bg-background-dark overflow-x-hidden">
 
 <!-- Top App Bar -->
 <div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
-    <div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer">
+    <div onclick="window.location.href='Dashboard.html'" class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer hover:opacity-75 transition">
         <span class="material-symbols-outlined">arrow_back_ios</span>
     </div>
     <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Settings</h2>
@@ -63,12 +64,12 @@ input[type="text"], input[type="password"] {
         <div class="flex gap-4 flex-col items-center">
             <div class="relative">
                 <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-32 w-32 border-4 border-primary/20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCy1nBrtpSoMr_g_WjLfd_Ic2qiGf-WmNtDnqq3SX1dnu_jSn2jXy39IFU1zyAh_6u95DPx73J85YES5AQfOpFqjvyM8mIooHwCiMDVUl4fzvMZucpP5dqsU6xmTK7TjN6mDuvU7lbyKqqUTzWlRD29bui8XC1wVpMqQ089vITpo1EIYHVBCJpUvlIzaxDnmAAlHHukISUErfeYiyo4VFDOAkAd-Qwm_iK2E4BblwN7bsWTfSwJTUFbZ5sz__mmVPzlkaX5fkn4KUo");'></div>
-                <div class="absolute bottom-1 right-1 bg-primary rounded-full p-1 border-2 border-background-dark">
+                <div onclick="window.location.href='profile.html'" class="cursor-pointer absolute bottom-1 right-1 bg-primary rounded-full p-1 border-2 border-background-dark">
                     <span class="material-symbols-outlined text-white text-xs">edit</span>
                 </div>
             </div>
             <div class="flex flex-col items-center justify-center">
-                <p class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] text-center">Alex Rivera</p>
+                <p id="profileName" class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] text-center">Alex Rivera</p>
                 <div class="flex items-center gap-2 mt-1">
                     <span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wider">Premium Member</span>
                 </div>
@@ -83,7 +84,7 @@ input[type="text"], input[type="password"] {
 
 <!-- Email -->
 <div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-2 justify-between cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors">
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-4 flex-1">
         <div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
             <span class="material-symbols-outlined">mail</span>
         </div>
@@ -93,23 +94,27 @@ input[type="text"], input[type="password"] {
         </div>
     </div>
     <div class="shrink-0">
-        <span class="material-symbols-outlined text-slate-400 dark:text-white/40" id="saveEmail" style="cursor:pointer;">check</span>
+        <button id="saveEmail" title="Save Email" class="p-2 text-primary hover:bg-primary/10 rounded-lg">
+            <span class="material-symbols-outlined text-primary">check</span>
+        </button>
     </div>
 </div>
 
 <!-- Password -->
 <div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-2 justify-between cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors">
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-4 flex-1">
         <div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
             <span class="material-symbols-outlined">lock</span>
         </div>
         <div class="flex flex-col justify-center flex-1">
             <p class="text-slate-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Password</p>
-            <input type="password" id="passwordInput" value="mypassword" class="text-slate-500 dark:text-[#92adc9] text-sm font-normal leading-normal line-clamp-2 bg-transparent focus:outline-none"/>
+            <input type="password" id="passwordInput" placeholder="Enter new password" class="text-slate-500 dark:text-[#92adc9] text-sm font-normal leading-normal line-clamp-2 bg-transparent focus:outline-none"/>
         </div>
     </div>
     <div class="shrink-0">
-        <span class="material-symbols-outlined text-slate-400 dark:text-white/40" id="savePassword" style="cursor:pointer;">check</span>
+        <button id="savePassword" title="Save Password" class="p-2 text-primary hover:bg-primary/10 rounded-lg">
+            <span class="material-symbols-outlined text-primary">check</span>
+        </button>
     </div>
 </div>
 
@@ -120,17 +125,13 @@ input[type="text"], input[type="password"] {
         <div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-10">
             <span class="material-symbols-outlined">dark_mode</span>
         </div>
-<input type="checkbox" id="darkToggle" onchange="document.documentElement.classList.toggle('dark')">
-<label for="darkToggle">Dark Mode</label>
-
-
-
+        <span class="text-slate-900 dark:text-white text-base font-normal">Dark Mode</span>
     </div>
     <div class="shrink-0">
-        <div class="relative inline-flex items-center cursor-pointer">
-            <input id="darkToggle" class="sr-only peer" type="checkbox"/>
+        <label class="relative inline-flex items-center cursor-pointer">
+            <input id="darkToggle" class="sr-only peer" type="checkbox" checked/>
             <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-        </div>
+        </label>
     </div>
 </div>
 
@@ -153,7 +154,7 @@ input[type="text"], input[type="password"] {
 
 <!-- Footer Actions -->
 <div class="p-8 mt-4">
-    <button class="w-full bg-slate-200 dark:bg-slate-800 text-red-500 font-bold py-4 rounded-xl hover:bg-red-500/10 transition-colors">
+    <button id="logoutBtn" class="w-full bg-slate-200 dark:bg-slate-800 text-red-500 font-bold py-4 rounded-xl hover:bg-red-500/10 transition-colors">
         Log Out
     </button>
     <p class="text-center text-slate-400 dark:text-slate-600 text-xs mt-6 font-medium">Version 4.12.0 (Build 892)</p>
@@ -162,6 +163,24 @@ input[type="text"], input[type="password"] {
 </div>
 
 <script>
+    let currentEmail = localStorage.getItem("userEmail") || "";
+    document.getElementById("emailInput").value = currentEmail;
+
+    // Load profile name if available
+    window.addEventListener("DOMContentLoaded", async () => {
+        try {
+            const res = await fetch(`http://localhost:8080/api/profile/${encodeURIComponent(currentEmail)}`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data.firstName || data.lastName) {
+                    document.getElementById("profileName").innerText = `${data.firstName || ""} ${data.lastName || ""}`.trim();
+                }
+            }
+        } catch (e) {
+            console.warn("Could not load profile", e);
+        }
+    });
+
     // Dark mode toggle
     const darkToggle = document.getElementById('darkToggle');
     darkToggle.addEventListener('change', () => {
@@ -169,20 +188,78 @@ input[type="text"], input[type="password"] {
     });
 
     // Email save
-    document.getElementById('saveEmail').addEventListener('click', () => {
-        const email = document.getElementById('emailInput').value;
-        alert('Email updated to: ' + email);
+    document.getElementById('saveEmail').addEventListener('click', async () => {
+        const newEmail = document.getElementById('emailInput').value.trim();
+        if (!newEmail) {
+            alert("Please enter a valid email address");
+            return;
+        }
+
+        try {
+            const res = await fetch("http://localhost:8080/api/auth/update-account", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    oldEmail: currentEmail,
+                    newEmail: newEmail
+                })
+            });
+
+            if (res.ok) {
+                currentEmail = newEmail;
+                localStorage.setItem("userEmail", newEmail);
+                alert("✅ Email updated successfully to: " + newEmail);
+            } else {
+                alert("Error updating email. Please try again.");
+            }
+        } catch (err) {
+            console.error("Update error:", err);
+            alert("Could not connect to backend server.");
+        }
     });
 
     // Password save
-    document.getElementById('savePassword').addEventListener('click', () => {
+    document.getElementById('savePassword').addEventListener('click', async () => {
         const password = document.getElementById('passwordInput').value;
-        alert('Password updated');
+        if (!password || password.length < 4) {
+            alert("Password must be at least 4 characters long");
+            return;
+        }
+
+        try {
+            const res = await fetch("http://localhost:8080/api/auth/update-account", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    oldEmail: currentEmail,
+                    newPassword: password
+                })
+            });
+
+            if (res.ok) {
+                document.getElementById('passwordInput').value = "";
+                alert("✅ Password updated successfully!");
+            } else {
+                alert("Error updating password.");
+            }
+        } catch (err) {
+            console.error("Password update error:", err);
+            alert("Could not connect to backend server.");
+        }
     });
 
     // Language select
     document.getElementById('languageSelect').addEventListener('change', (e) => {
-        alert('Language changed to: ' + e.target.value);
+        alert('Language preference set to: ' + e.target.value);
+    });
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("therapyCart");
+        alert("Logged out successfully.");
+        setTimeout(() => { window.location.href = "login.html"; }, 800);
     });
 </script>
 </body>

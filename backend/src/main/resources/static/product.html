@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wellness Store</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f6faf7}
+.header{background:#fff;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-weight:700}
+.nav a{margin:0 10px;text-decoration:none;color:#777}
+.nav a.active{color:#00c56a;font-weight:bold}
+.search{padding:8px 14px;border-radius:20px;border:1px solid #ccc}
+
+.main{display:grid;grid-template-columns:3fr 1fr;gap:24px;padding:32px}
+
+.title{font-size:36px}
+.subtitle{color:#666;margin-bottom:20px}
+
+.filters{display:flex;gap:10px;margin-bottom:20px}
+.filter{padding:8px 14px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.filter.active{background:#111;color:#fff}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+.card{background:#fff;border-radius:14px;padding:14px;position:relative}
+.card img{width:100%;border-radius:10px}
+.badge{position:absolute;top:10px;left:10px;background:#00c56a;color:#fff;font-size:12px;padding:4px 10px;border-radius:12px}
+.badge.new{background:#ffb703}
+.price{font-weight:bold}
+.rating{color:#f4b400;font-size:14px}
+
+.card button{width:100%;padding:10px;border-radius:20px;border:1px solid #111;background:#fff;cursor:pointer;margin-top:10px}
+
+.community{background:#e8f7ef}
+
+.cart{background:#fff;border-radius:16px;padding:20px}
+.cart h3{margin-top:0}
+.free{color:#00c56a;font-size:14px}
+.cart-item{display:flex;justify-content:space-between;margin:10px 0}
+.cart-item button{border:none;background:none;color:red;cursor:pointer}
+hr{border:none;border-top:1px solid #eee;margin:16px 0}
+.total{font-weight:bold;color:#00c56a}
+.checkout{width:100%;padding:14px;border-radius:30px;border:none;background:#00c56a;color:#fff;font-size:16px;cursor:pointer}
+
+.tips{background:#e0f4e0;padding:10px;border-radius:8px;margin-top:10px}
+.tips ol{margin:0;padding-left:20px}
+</style>
+  <script src="toast.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo" onclick="window.location.href='Dashboard.html'" style="cursor:pointer">🟢 Wellness Store</div>
+  <div class="nav">
+    <a class="active" href="product.html">Shop</a>
+    <a href="Community.html">Community</a>
+    <a href="About.html">About</a>
+    <a href="Dashboard.html">Dashboard</a>
+  </div>
+  <input class="search" placeholder="Search for balance...">
+</div>
+
+<div class="main">
+
+<div>
+<h1 class="title">Nourish Your Body & Mind</h1>
+<p class="subtitle">Discover our curated selection of organic supplements, eco-friendly gear, and mindfulness essentials.</p>
+
+<div class="filters">
+  <div class="filter active">All Products</div>
+  <div class="filter">Vitamins</div>
+  <div class="filter">Essential Oils</div>
+  <div class="filter">Yoga Gear</div>
+  <div class="filter">Superfoods</div>
+</div>
+
+<div class="products">
+
+<!-- 1. Organic Ashwagandha -->
+<div class="card" data-category="vitamins">
+<span class="badge">BESTSELLER</span>
+
+<img src="https://m.media-amazon.com/images/I/617vJNOO2WL.jpg"
+     alt="Organic Ashwagandha"
+     style="width:120px; height:auto;">
+
+<h3>Organic Ashwagandha</h3>
+<div class="price">$24</div>
+<div class="rating">★★★★★ (128 reviews)</div>
+<button onclick="addToCart('Organic Ashwagandha',24)">Add to Cart</button>
+</div>
+
+
+<!-- 2. Eco-Friendly Yoga Mat -->
+<div class="card" data-category="yoga">
+<img src="https://assetscdn1.paytm.com/images/catalog/product/S/SP/SPOSTRAUSS-ECO-KHEL19326880CC3B8D/1612004601214_18.jpg" 
+     alt="Eco-Friendly Yoga Mat"
+     style="width:130px; height:auto;">
+
+<h3>Eco-Friendly Yoga Mat</h3>
+<div class="price">$45</div>
+<div class="rating">★★★★★ (84 reviews)</div>
+<button onclick="addToCart('Eco-Friendly Yoga Mat',45)">Add to Cart</button>
+</div>
+
+
+<!-- 3. COMMUNITY PICK -->
+<div class="card community" data-category="all">
+  <h4>COMMUNITY PICK</h4>
+  <h3>5 Tips for Better Sleep</h3>
+  <p>Join 12k+ members discussing nighttime rituals.</p>
+  <button onclick="openGuide(this)">Read the Guide</button>
+  <div class="tips" style="display:none;">
+    <ol>
+      <li>Maintain a consistent bedtime</li>
+      <li>Avoid screens before sleep</li>
+      <li>Practice relaxation techniques</li>
+      <li>Keep your bedroom dark & quiet</li>
+      <li>Exercise regularly</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 4. Lavender Essential Oil -->
+<div class="card" data-category="oils">
+<img src="https://m.media-amazon.com/images/I/81dWT3VBxYL.jpg" 
+     alt="Lavender Essential Oil"
+     style="width:120px; height:auto;">
+
+<h3>Lavender Essential Oil</h3>
+<div class="price">$18</div>
+<div class="rating">★★★★★ (342 reviews)</div>
+<button onclick="addToCart('Lavender Essential Oil',18)">Add to Cart</button>
+</div>
+
+
+<!-- 5. Green Superfood Blend -->
+<div class="card" data-category="superfoods">
+<span class="badge new">NEW</span>
+
+<img src="https://rhealsuperfoods.com/cdn/shop/files/clean-greens-single-blend-superfoods-582782_1200x1200.jpg" 
+     alt="Green Superfood Blend"
+     style="width:120px; height:auto;">
+
+<h3>Green Superfood Blend</h3>
+<div class="price">$32</div>
+<div class="rating">★★★★★ (42 reviews)</div>
+<button onclick="addToCart('Green Superfood Blend',32)">Add to Cart</button>
+</div>
+
+<!-- 6. Meditation Cushion -->
+<div class="card" data-category="yoga">
+<img src="https://ekotexyoga.co.uk/cdn/shop/products/ekotex-yoga-meditation-cushions-berry-buckwheat-organic-cotton-round-meditation-cushions-38943808848131.jpg" 
+     alt="Meditation Cushion"
+     style="width:120px; height:auto;">
+
+<h3>Meditation Cushion</h3>
+<div class="price">$50</div>
+<div class="rating">★★★★★ (10 reviews)</div>
+<button onclick="addToCart('Meditation Cushion',50)">Add to Cart</button>
+</div>
+
+
+</div>
+</div>
+
+<div class="cart">
+<h3>Your Wellness Cart</h3>
+<div class="free">✔ Free Shipping Unlocked</div>
+<div id="cartItems"></div>
+<hr>
+<div>Subtotal: $<span id="subtotal">0.00</span></div>
+<div>Tax (8%): $<span id="tax">0.00</span></div>
+<div class="total">Total: $<span id="total">0.00</span></div>
+<button class="checkout" onclick="checkoutNow()">
+  Checkout Now →
+</button>
+</div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("therapyCart") || "[]");
+
+function saveCart() {
+  localStorage.setItem("therapyCart", JSON.stringify(cart));
+}
+
+function addToCart(name, price){
+  cart.push({name, price});
+  saveCart();
+  renderCart();
+}
+
+function removeItem(i){
+  cart.splice(i, 1);
+  saveCart();
+  renderCart();
+}
+
+function renderCart(){
+  const cartDiv = document.getElementById("cartItems");
+  if (!cartDiv) return;
+  cartDiv.innerHTML = "";
+  let subtotal = 0;
+  cart.forEach((item, i)=>{
+    subtotal += item.price;
+    cartDiv.innerHTML += `
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <span>$${item.price} <button onclick="removeItem(${i})">✖</button></span>
+      </div>
+    `;
+  });
+  let tax = (subtotal * 0.08).toFixed(2);
+  let total = (subtotal + parseFloat(tax)).toFixed(2);
+  document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+  document.getElementById("tax").innerText = tax;
+  document.getElementById("total").innerText = total;
+}
+
+function checkoutNow() {
+  if (!cart || cart.length === 0) {
+    alert("Cart is empty! Please add some wellness products.");
+    return;
+  }
+  let subtotal = cart.reduce((acc, item) => acc + item.price, 0);
+  let tax = (subtotal * 0.08).toFixed(2);
+  let total = (subtotal + parseFloat(tax)).toFixed(2);
+
+  localStorage.setItem("therapyCartTotal", total);
+  localStorage.setItem("therapyCartSubtotal", subtotal.toFixed(2));
+  localStorage.setItem("therapyCartTax", tax);
+  localStorage.setItem("therapyCheckoutType", "store");
+
+  window.location.href = "payment.html";
+}
+
+// Category and Search Filtering
+function filterProducts(category, search) {
+  category = category.toLowerCase().trim();
+  search = (search || "").toLowerCase().trim();
+
+  const cards = document.querySelectorAll('.products .card');
+  cards.forEach(card => {
+    const cardCat = (card.getAttribute('data-category') || "").toLowerCase();
+    const title = (card.querySelector('h3, h4')?.innerText || "").toLowerCase();
+
+    let catMatch = false;
+    if (category === "all products" || category === "all") {
+      catMatch = true;
+    } else if (category === "vitamins" && cardCat === "vitamins") {
+      catMatch = true;
+    } else if (category === "essential oils" && cardCat === "oils") {
+      catMatch = true;
+    } else if (category === "yoga gear" && cardCat === "yoga") {
+      catMatch = true;
+    } else if (category === "superfoods" && cardCat === "superfoods") {
+      catMatch = true;
+    }
+
+    const searchMatch = !search || title.includes(search);
+
+    if (catMatch && searchMatch) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+document.querySelectorAll('.filters .filter').forEach(filterBtn => {
+  filterBtn.addEventListener('click', () => {
+    document.querySelectorAll('.filters .filter').forEach(b => b.classList.remove('active'));
+    filterBtn.classList.add('active');
+    const searchVal = document.querySelector('.search')?.value || "";
+    filterProducts(filterBtn.innerText, searchVal);
+  });
+});
+
+const searchInput = document.querySelector('.search');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const activeCat = document.querySelector('.filters .filter.active')?.innerText || "All Products";
+    filterProducts(activeCat, e.target.value);
+  });
+}
+
+// Function for COMMUNITY PICK to show tips under button
+function openGuide(button) {
+  const tipsDiv = button.nextElementSibling;
+  if (tipsDiv.style.display === "none" || tipsDiv.style.display === "") {
+    tipsDiv.style.display = "block";
+    button.innerText = "Hide Tips";
+  } else {
+    tipsDiv.style.display = "none";
+    button.innerText = "Read the Guide";
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderCart();
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

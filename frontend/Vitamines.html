@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
@@ -46,18 +46,19 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  </head>
+    <script src="toast.js"></script>
+</head>
 <body class="bg-background-light dark:bg-background-dark text-[#111814] dark:text-white">
 <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
 <!-- TopAppBar -->
 <header class="sticky top-0 z-50 bg-white dark:bg-background-dark border-b border-gray-100 dark:border-gray-800">
 <div class="flex items-center p-4 pb-2 justify-between">
-<div class="text-[#111814] dark:text-white flex size-12 shrink-0 items-center">
+<div onclick="window.location.href='product.html'" class="text-[#111814] dark:text-white flex size-12 shrink-0 items-center cursor-pointer hover:opacity-75 transition" title="Back to Store">
 <span class="material-symbols-outlined">arrow_back</span>
 </div>
 <h2 class="text-[#111814] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Vitamins</h2>
 <div class="flex w-12 items-center justify-end">
-<button class="flex cursor-pointer items-center justify-center rounded-lg h-12 bg-transparent text-[#111814] dark:text-white">
+<button onclick="window.location.href='product.html'" title="View Cart" class="flex cursor-pointer items-center justify-center rounded-lg h-12 bg-transparent text-[#111814] dark:text-white hover:opacity-75 transition">
 <span class="material-symbols-outlined">shopping_bag</span>
 </button>
 </div>
@@ -69,7 +70,7 @@
 <div class="text-[#618971] flex border-none bg-white dark:bg-gray-800 items-center justify-center pl-4">
 <span class="material-symbols-outlined">search</span>
 </div>
-<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-[#111814] dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-gray-800 placeholder:text-[#618971] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search for vitamins..." value=""/>
+<input id="vitaminSearch" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-[#111814] dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-gray-800 placeholder:text-[#618971] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search for vitamins..." value=""/>
 <div class="flex items-center bg-white dark:bg-gray-800 pr-4 text-[#111814] dark:text-white">
 <span class="material-symbols-outlined">tune</span>
 </div>
@@ -97,7 +98,7 @@
 <main class="flex-1 flex overflow-hidden">
 <!-- Main Content Area -->
 <div class="flex-1 overflow-y-auto px-4 py-2 pb-24">
-<!-- Filters Section (Collapsible in real app, shown here as inline headers) -->
+<!-- Filters Section -->
 <div class="mb-6">
 <h3 class="text-[#111814] dark:text-white text-md font-bold leading-tight tracking-[-0.015em] mb-3">Health Goals</h3>
 <div class="flex gap-2 flex-wrap">
@@ -125,12 +126,12 @@
 </div>
 </div>
 <!-- Product Grid -->
-<div class="grid grid-cols-2 gap-4">
+<div class="grid grid-cols-2 gap-4" id="vitaminCardsGrid">
 <!-- Product Card 1 -->
-<div class="flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
+<div class="vitamin-card flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
 <div class="relative aspect-square w-full rounded-lg bg-gray-50 dark:bg-gray-800 overflow-hidden mb-3">
 <img class="h-full w-full object-cover" data-alt="Clear supplement bottle with white capsules" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkwsHRtzFNCp_a178-07MqV-OqnliQc7_lp3yUvC34iAyKbU_M55X8--GfdK_sJA5u7NEZ8YKd2nC7y7HzSsFGb0_zGQXeUrqPFx8Jv98pdiiA4hzMfkxMKqNB_GJaAzp88DhTonX-nm4cz_U51J34GEfhkzkaB8EyshaYaT1Q92XzjBhuXqzKcH7lMO0jwEG1BsZnxdGcTeFzBb47Nw_2yhYP99ix32w1MjVvvacpZUOEdnKWMpz6iBubszFXOjm78pdgVCSvS4fU"/>
-<button class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full">
+<button onclick="toggleFav(this)" class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full">
 <span class="material-symbols-outlined text-sm">favorite</span>
 </button>
 </div>
@@ -139,16 +140,16 @@
 </div>
 <div class="mt-auto flex items-center justify-between">
 <span class="text-base font-extrabold text-[#111814] dark:text-white">$24.99</span>
-<button class="bg-primary size-9 rounded-lg flex items-center justify-center text-white">
+<button onclick="addVitaminToCart('Daily Multivitamin', 24.99)" title="Add to Cart" class="bg-primary hover:opacity-90 active:scale-95 transition size-9 rounded-lg flex items-center justify-center text-white">
 <span class="material-symbols-outlined text-xl">add</span>
 </button>
 </div>
 </div>
 <!-- Product Card 2 -->
-<div class="flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
+<div class="vitamin-card flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
 <div class="relative aspect-square w-full rounded-lg bg-gray-50 dark:bg-gray-800 overflow-hidden mb-3">
 <img class="h-full w-full object-cover" data-alt="Brown glass bottle of magnesium tablets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA6-gPYRnGXw8hwhrqnU6o4sgUYkEEKAUZFg6bkQDvdcSKIiB4G3fZXZJjSRlRywOLGwT2myVuyv8JNxVNUnSODs5Hh0WxicasWBxjc-T27WKUeCkJ2uJK3W-SV8UAmmEwxovz5PsluT5BXBRel9b_fq_oxFEDWPI9AvcMVMyeOIlV2rndYCfL5n7JEv4qPIzmKceqCiFwsoggPC8-bZS9LMITDQkiyQFb7O-lXCwPgTXpI9zg9vOF3sgX8aKy7ORKZ58VXxiweNml"/>
-<button class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full">
+<button onclick="toggleFav(this)" class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full">
 <span class="material-symbols-outlined text-sm">favorite</span>
 </button>
 </div>
@@ -161,16 +162,16 @@
 </div>
 <div class="mt-auto flex items-center justify-between">
 <span class="text-base font-extrabold text-[#111814] dark:text-white">$18.50</span>
-<button class="bg-primary size-9 rounded-lg flex items-center justify-center text-white">
+<button onclick="addVitaminToCart('Magnesium Citrate', 18.50)" title="Add to Cart" class="bg-primary hover:opacity-90 active:scale-95 transition size-9 rounded-lg flex items-center justify-center text-white">
 <span class="material-symbols-outlined text-xl">add</span>
 </button>
 </div>
 </div>
 <!-- Product Card 3 -->
-<div class="flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
+<div class="vitamin-card flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
 <div class="relative aspect-square w-full rounded-lg bg-gray-50 dark:bg-gray-800 overflow-hidden mb-3">
 <img class="h-full w-full object-cover" data-alt="Wellness bottle with green labeling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKBMLRKTKrTfjMp0MD0bxlpZqp_MkxdZTnojyS8Hg5AjLdsgUDoU8EpL872VaIK_HFL6K94XtOZIcQ1E6CFfXxuTslhRDmITDGhNk8iBPr_RAKfzYcC6kvPmMnUo4RiKBLCkQMItjH6PdJn0hQ3ARxjcrUioFkyGfpRZcue09A_zLt_ytbwFceTuWMKPPSsskDhfZQ58bA6zmRIVKkpiHwDMvkepIzwDGitgVIU2qEqZ8uQI-MLF-dTuIjIlf3JIRhWBHxi04fcH4J"/>
-<button class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full text-primary">
+<button onclick="toggleFav(this)" class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full text-primary">
 <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">favorite</span>
 </button>
 </div>
@@ -183,16 +184,16 @@
 </div>
 <div class="mt-auto flex items-center justify-between">
 <span class="text-base font-extrabold text-[#111814] dark:text-white">$15.99</span>
-<button class="bg-primary size-9 rounded-lg flex items-center justify-center text-white">
+<button onclick="addVitaminToCart('Vitamin C + Zinc', 15.99)" title="Add to Cart" class="bg-primary hover:opacity-90 active:scale-95 transition size-9 rounded-lg flex items-center justify-center text-white">
 <span class="material-symbols-outlined text-xl">add</span>
 </button>
 </div>
 </div>
 <!-- Product Card 4 -->
-<div class="flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
+<div class="vitamin-card flex flex-col bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm border border-gray-50 dark:border-gray-800 p-3">
 <div class="relative aspect-square w-full rounded-lg bg-gray-50 dark:bg-gray-800 overflow-hidden mb-3">
 <img class="h-full w-full object-cover" data-alt="Supplement bottle minimalist white brand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVw0DztPgtw1ZGd4vIicEJLv5jG0VfyxH-0MQIl4NCWsd4Pf8avretDJ2qgGl45YY6oDz7ZeWckzO6Z7Cg7Svz3Om8vJYEzZKu5mDR0oKP_VmlQbBu4v7VvDiIwp2mVzEHIDCwKlaaFUrKuVigYmxa0Jg_fIGCt67Su5PZx0xZIxh_DnTi_6xbPfHEHRGKUEu0CQo30LL-rHuHziO75AW65EDzrER-FxVBgcZL2Arr0cy3XQOUFQYfNkGdOJiyfvDEzbFmB41qbz2F"/>
-<button class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full">
+<button onclick="toggleFav(this)" class="absolute top-2 right-2 size-8 flex items-center justify-center bg-white/80 dark:bg-black/40 rounded-full">
 <span class="material-symbols-outlined text-sm">favorite</span>
 </button>
 </div>
@@ -205,7 +206,7 @@
 </div>
 <div class="mt-auto flex items-center justify-between">
 <span class="text-base font-extrabold text-[#111814] dark:text-white">$21.00</span>
-<button class="bg-primary size-9 rounded-lg flex items-center justify-center text-white">
+<button onclick="addVitaminToCart('Melatonin Complex', 21.00)" title="Add to Cart" class="bg-primary hover:opacity-90 active:scale-95 transition size-9 rounded-lg flex items-center justify-center text-white">
 <span class="material-symbols-outlined text-xl">add</span>
 </button>
 </div>
@@ -216,23 +217,53 @@
 <!-- Navigation at bottom -->
 <nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-gray-100 dark:border-gray-800 px-6 py-3">
 <div class="flex items-center justify-between">
-<div class="flex flex-col items-center gap-1 text-gray-400">
+<div onclick="window.location.href='Home.html'" class="flex flex-col items-center gap-1 text-gray-400 cursor-pointer hover:text-primary transition">
 <span class="material-symbols-outlined">home</span>
 <span class="text-[10px] font-bold uppercase tracking-wider">Home</span>
 </div>
-<div class="flex flex-col items-center gap-1 text-primary">
+<div onclick="window.location.href='product.html'" class="flex flex-col items-center gap-1 text-primary cursor-pointer">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">explore</span>
 <span class="text-[10px] font-bold uppercase tracking-wider">Shop</span>
 </div>
-<div class="flex flex-col items-center gap-1 text-gray-400">
+<div onclick="window.location.href='product.html'" class="flex flex-col items-center gap-1 text-gray-400 cursor-pointer hover:text-primary transition">
 <span class="material-symbols-outlined">shopping_cart</span>
 <span class="text-[10px] font-bold uppercase tracking-wider">Cart</span>
 </div>
-<div class="flex flex-col items-center gap-1 text-gray-400">
+<div onclick="window.location.href='profile.html'" class="flex flex-col items-center gap-1 text-gray-400 cursor-pointer hover:text-primary transition">
 <span class="material-symbols-outlined">person</span>
 <span class="text-[10px] font-bold uppercase tracking-wider">Profile</span>
 </div>
 </div>
 </nav>
 </div>
+
+<script>
+function addVitaminToCart(name, price) {
+  const cart = JSON.parse(localStorage.getItem("therapyCart") || "[]");
+  cart.push({ name, price });
+  localStorage.setItem("therapyCart", JSON.stringify(cart));
+  alert(`Added ${name} ($${price}) to your cart! 🛒`);
+}
+
+function toggleFav(btn) {
+  const icon = btn.querySelector("span");
+  if (icon.style.fontVariationSettings?.includes("'FILL' 1")) {
+    icon.style.fontVariationSettings = "'FILL' 0";
+    btn.classList.remove("text-primary");
+  } else {
+    icon.style.fontVariationSettings = "'FILL' 1";
+    btn.classList.add("text-primary");
+  }
+}
+
+document.getElementById("vitaminSearch")?.addEventListener("input", (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  const cards = document.querySelectorAll(".vitamin-card");
+  cards.forEach(card => {
+    const title = card.querySelector("h4")?.innerText.toLowerCase() || "";
+    const brand = card.querySelector("p")?.innerText.toLowerCase() || "";
+    card.style.display = (!q || title.includes(q) || brand.includes(q)) ? "flex" : "none";
+  });
+});
+</script>
 </body></html>

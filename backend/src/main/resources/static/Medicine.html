@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Medicines List</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { primary: "#007AFF", "ios-grey": "#8E8E93", "ios-divider": "#E5E5EA" },
+      fontFamily: { display: ["Manrope", "sans-serif"] }
+    },
+  },
+}
+</script>
+
+<style>
+body{font-family:Manrope,sans-serif;background:#fff;min-height:100vh}
+</style>
+  <script src="toast.js"></script>
+</head>
+
+<body class="bg-white font-display antialiased">
+
+<div class="relative mx-auto flex min-h-screen max-w-[480px] flex-col border-x border-ios-divider shadow-sm">
+
+<header class="sticky top-0 z-20 bg-white/80 backdrop-blur-md px-6 pt-12 pb-4">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <a href="Home.html" class="text-primary mr-2" title="Back to Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 class="text-3xl font-bold">My Medicines</h1>
+    </div>
+    <button onclick="addMedicine()" class="text-primary text-[17px] font-medium">+ Add</button>
+  </div>
+</header>
+
+<main class="flex-1 px-6">
+  <div id="medicineList" class="flex flex-col"></div>
+</main>
+
+</div>
+
+<script>
+const medicines = [
+  {
+    name: "Atorvastatin",
+    dose: "20mg",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAxYPlH5NJ2nZaTi7dPJ5NZ0CsGUk7RLh01jafeTKDVc9pJIAD00eDprZjUYcosGa8jWWyE-ITBtOgd4K0tqDz3H-J1wwjuw-nThqNWMzf4TyE3mO0DsvpS-yk-x3QFBUD4h4fdurCJIw6NZdNdnKs8jCNo6kRotSP8okxW_hmeoacSfP5_RU-sDB63aRi52S7N1EOieKNe2R-L7MBwiPcewzukL7IozLMLBqyDLgjrwRmeQGz0q-SSG5A6UnPKLfbj-kAiyYYVdLE"
+  },
+  {
+    name: "Metformin",
+    dose: "500mg",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAoyYaXvpMjLykSyX1v7lOAthljJOJ-V_ChTa2FBWAwHViSij0WEK_tdjWU-qzlZTR8BDETrmVQpk8mU-2ywFu9whDP_i11YSxcCeB6RhpiYfTbnt21SELrevYtZ7WOzBRm6HLov0IcRpXgEh0RPZ7N9848GkSzsRm3oW14MKxmOYTP5rBxOOlGtFi8LAJ5ki_TAWADXdqIQCMMWYj8L4AalcqEhNToCERPw9h5ZUnqaN9Xuez0vhb2XUU2wQQqCJB2jgVLHtA0n3o"
+  },
+  {
+    name: "Vitamin D3",
+    dose: "2000 IU",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBltB-3t9ufVs7tAKlrf3oPF8vLsxXaLVT36p4tFs6kMixfDyHLSe-PX7LbH7fb2l15_S3uvO0V_iNQzvbjlpDqaDbrN9rcFhcXgrwx6m3IH3SLIPgpGtTh0RLssPO75RLuI4kLV910CGpo4jmJPNCWfnlxbsktmtksmzIv_84v-dagx_M61zEN26OUdHZAbO3iwpl_-nOFYYVi3VDMQoWmoSEpgU8TWofPWthZRrOYMy9jCmDlbWTGg28AQtHyRmjWhp8a1JyUXK0"
+  },
+  {
+    name: "Aspirin",
+    dose: "81mg",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC7oN_leATAljVY5RufFuFoQcN-CPg8IViyhqpYhJHY2dBiRd8Cz1OuJ3TlooWJRg2crHgU8OvgMKS2RCuDw2bWVcg1Pcnn7bAv-BrkIcaHqH7o073jbQA5guzlGaKLs-zGrDw0zNuFdc3S6VrINECUPMc7-bRUSXONvP1UzQpeKV3v5ojqWliIgnsiywz_hNaW_spJ1RwXt-aH6ZAeq0z8vDvaSlncdQuJl2R2niJ3JqQgYwKFFU-jdrEsvv3Hh0sZ9vTYt3aY4dw"
+  }
+];
+
+let index = 0;
+
+function addMedicine(){
+  const list = document.getElementById("medicineList");
+  const med = medicines[index];
+
+  const div = document.createElement("div");
+  div.className = "flex items-center py-5 border-b border-ios-divider";
+  div.innerHTML = `
+    <div class="flex size-14 overflow-hidden rounded-2xl bg-gray-50 border border-ios-divider">
+      <img src="${med.img}" class="w-full h-full object-cover" alt="${med.name}">
+    </div>
+    <div class="ml-4 flex flex-1 flex-col">
+      <span class="text-[17px] font-semibold">${med.name}</span>
+      <span class="text-[15px] text-ios-grey">${med.dose}</span>
+    </div>
+  `;
+
+  list.appendChild(div);
+
+  index++;
+  if(index >= medicines.length) index = 0;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  // Render first 2 medicines by default
+  addMedicine();
+  addMedicine();
+});
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch in Chrome (Java Server http://localhost:8080)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8080/login.html",
+      "webRoot": "${workspaceFolder}/backend/src/main/resources/static"
+    },
+    {
+      "name": "Launch in Edge (Java Server http://localhost:8080)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8080/login.html",
+      "webRoot": "${workspaceFolder}/backend/src/main/resources/static"
+    },
+    {
+      "name": "Open Current HTML File in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "file": "${file}"
+    }
+  ]
+}

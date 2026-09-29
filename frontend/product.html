@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -46,16 +46,17 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 .tips{background:#e0f4e0;padding:10px;border-radius:8px;margin-top:10px}
 .tips ol{margin:0;padding-left:20px}
 </style>
+  <script src="toast.js"></script>
 </head>
 <body>
 
 <div class="header">
-  <div class="logo">🟢 Wellness Store</div>
+  <div class="logo" onclick="window.location.href='Dashboard.html'" style="cursor:pointer">🟢 Wellness Store</div>
   <div class="nav">
-    <a class="active">Shop</a>
-    <a href="community.html">Community</a>
-    <a href="about.html">About</a>
-
+    <a class="active" href="product.html">Shop</a>
+    <a href="Community.html">Community</a>
+    <a href="About.html">About</a>
+    <a href="Dashboard.html">Dashboard</a>
   </div>
   <input class="search" placeholder="Search for balance...">
 </div>
@@ -77,7 +78,7 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 <div class="products">
 
 <!-- 1. Organic Ashwagandha -->
-<div class="card">
+<div class="card" data-category="vitamins">
 <span class="badge">BESTSELLER</span>
 
 <img src="https://m.media-amazon.com/images/I/617vJNOO2WL.jpg"
@@ -92,7 +93,7 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 
 
 <!-- 2. Eco-Friendly Yoga Mat -->
-<div class="card">
+<div class="card" data-category="yoga">
 <img src="https://assetscdn1.paytm.com/images/catalog/product/S/SP/SPOSTRAUSS-ECO-KHEL19326880CC3B8D/1612004601214_18.jpg" 
      alt="Eco-Friendly Yoga Mat"
      style="width:130px; height:auto;">
@@ -105,7 +106,7 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 
 
 <!-- 3. COMMUNITY PICK -->
-<div class="card community">
+<div class="card community" data-category="all">
   <h4>COMMUNITY PICK</h4>
   <h3>5 Tips for Better Sleep</h3>
   <p>Join 12k+ members discussing nighttime rituals.</p>
@@ -122,7 +123,7 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 </div>
 
 <!-- 4. Lavender Essential Oil -->
-<div class="card">
+<div class="card" data-category="oils">
 <img src="https://m.media-amazon.com/images/I/81dWT3VBxYL.jpg" 
      alt="Lavender Essential Oil"
      style="width:120px; height:auto;">
@@ -135,7 +136,7 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 
 
 <!-- 5. Green Superfood Blend -->
-<div class="card">
+<div class="card" data-category="superfoods">
 <span class="badge new">NEW</span>
 
 <img src="https://rhealsuperfoods.com/cdn/shop/files/clean-greens-single-blend-superfoods-582782_1200x1200.jpg" 
@@ -148,9 +149,8 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 <button onclick="addToCart('Green Superfood Blend',32)">Add to Cart</button>
 </div>
 
-
 <!-- 6. Meditation Cushion -->
-<div class="card">
+<div class="card" data-category="yoga">
 <img src="https://ekotexyoga.co.uk/cdn/shop/products/ekotex-yoga-meditation-cushions-berry-buckwheat-organic-cotton-round-meditation-cushions-38943808848131.jpg" 
      alt="Meditation Cushion"
      style="width:120px; height:auto;">
@@ -170,9 +170,9 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 <div class="free">✔ Free Shipping Unlocked</div>
 <div id="cartItems"></div>
 <hr>
-<div>Subtotal: $<span id="subtotal">0</span></div>
-<div>Tax (8%): $<span id="tax">0</span></div>
-<div class="total">Total: $<span id="total">0</span></div>
+<div>Subtotal: $<span id="subtotal">0.00</span></div>
+<div>Tax (8%): $<span id="tax">0.00</span></div>
+<div class="total">Total: $<span id="total">0.00</span></div>
 <button class="checkout" onclick="checkoutNow()">
   Checkout Now →
 </button>
@@ -181,51 +181,30 @@ hr{border:none;border-top:1px solid #eee;margin:16px 0}
 </div>
 
 <script>
-async function checkoutNow() {
-  if (cart.length === 0) {
-    alert("Cart is empty");
-    return;
-  }
-  let subtotal = cart.reduce((acc, item) => acc + item.price, 0);
-  let tax = subtotal * 0.08;
-  const order = {
-    userEmail: localStorage.getItem("userEmail") || "test@example.com",
-    items: cart,
-    subtotal: subtotal,
-    tax: tax,
-    total: subtotal + tax
-  };
-  try {
-    const res = await fetch("http://localhost:8080/api/orders", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(order)
-    });
-    if (res.ok) {
-      alert("Order successfully placed!");
-      cart = [];
-      renderCart();
-      window.location.href="Home.html";
-    }
-  } catch (err) {
-    console.error("Failed to checkout", err);
-  }
+let cart = JSON.parse(localStorage.getItem("therapyCart") || "[]");
+
+function saveCart() {
+  localStorage.setItem("therapyCart", JSON.stringify(cart));
 }
 
-let cart = [];
 function addToCart(name, price){
-  cart.push({name,price});
+  cart.push({name, price});
+  saveCart();
   renderCart();
 }
+
 function removeItem(i){
-  cart.splice(i,1);
+  cart.splice(i, 1);
+  saveCart();
   renderCart();
 }
+
 function renderCart(){
   const cartDiv = document.getElementById("cartItems");
+  if (!cartDiv) return;
   cartDiv.innerHTML = "";
   let subtotal = 0;
-  cart.forEach((item,i)=>{
+  cart.forEach((item, i)=>{
     subtotal += item.price;
     cartDiv.innerHTML += `
       <div class="cart-item">
@@ -241,10 +220,77 @@ function renderCart(){
   document.getElementById("total").innerText = total;
 }
 
+function checkoutNow() {
+  if (!cart || cart.length === 0) {
+    alert("Cart is empty! Please add some wellness products.");
+    return;
+  }
+  let subtotal = cart.reduce((acc, item) => acc + item.price, 0);
+  let tax = (subtotal * 0.08).toFixed(2);
+  let total = (subtotal + parseFloat(tax)).toFixed(2);
+
+  localStorage.setItem("therapyCartTotal", total);
+  localStorage.setItem("therapyCartSubtotal", subtotal.toFixed(2));
+  localStorage.setItem("therapyCartTax", tax);
+  localStorage.setItem("therapyCheckoutType", "store");
+
+  window.location.href = "payment.html";
+}
+
+// Category and Search Filtering
+function filterProducts(category, search) {
+  category = category.toLowerCase().trim();
+  search = (search || "").toLowerCase().trim();
+
+  const cards = document.querySelectorAll('.products .card');
+  cards.forEach(card => {
+    const cardCat = (card.getAttribute('data-category') || "").toLowerCase();
+    const title = (card.querySelector('h3, h4')?.innerText || "").toLowerCase();
+
+    let catMatch = false;
+    if (category === "all products" || category === "all") {
+      catMatch = true;
+    } else if (category === "vitamins" && cardCat === "vitamins") {
+      catMatch = true;
+    } else if (category === "essential oils" && cardCat === "oils") {
+      catMatch = true;
+    } else if (category === "yoga gear" && cardCat === "yoga") {
+      catMatch = true;
+    } else if (category === "superfoods" && cardCat === "superfoods") {
+      catMatch = true;
+    }
+
+    const searchMatch = !search || title.includes(search);
+
+    if (catMatch && searchMatch) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+document.querySelectorAll('.filters .filter').forEach(filterBtn => {
+  filterBtn.addEventListener('click', () => {
+    document.querySelectorAll('.filters .filter').forEach(b => b.classList.remove('active'));
+    filterBtn.classList.add('active');
+    const searchVal = document.querySelector('.search')?.value || "";
+    filterProducts(filterBtn.innerText, searchVal);
+  });
+});
+
+const searchInput = document.querySelector('.search');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const activeCat = document.querySelector('.filters .filter.active')?.innerText || "All Products";
+    filterProducts(activeCat, e.target.value);
+  });
+}
+
 // Function for COMMUNITY PICK to show tips under button
 function openGuide(button) {
-  const tipsDiv = button.nextElementSibling; // get the .tips div
-  if(tipsDiv.style.display === "none") {
+  const tipsDiv = button.nextElementSibling;
+  if (tipsDiv.style.display === "none" || tipsDiv.style.display === "") {
     tipsDiv.style.display = "block";
     button.innerText = "Hide Tips";
   } else {
@@ -252,6 +298,10 @@ function openGuide(button) {
     button.innerText = "Read the Guide";
   }
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderCart();
+});
 </script>
 
 </body>

@@ -38,6 +38,8 @@ Write-Host ""
 # ── Build & Run ──────────────────────────────────────────────
 Set-Location $BACKEND
 
+$env:MAVEN_OPTS = "-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT"
+
 Write-Host "[STEP 1/2] Building project with Maven..." -ForegroundColor Yellow
 & $MVN clean package -DskipTests
 if ($LASTEXITCODE -ne 0) {
@@ -51,7 +53,8 @@ Write-Host ""
 Write-Host "[STEP 2/2] Starting Spring Boot application on http://localhost:8080 ..." -ForegroundColor Yellow
 Write-Host ""
 Write-Host "  API Base URL : http://localhost:8080/api" -ForegroundColor Cyan
-Write-Host "  MongoDB      : mongodb://localhost:27017/therapy_db" -ForegroundColor Cyan
+Write-Host "  SQL Database : Persistent H2 SQL (data/therapydb)" -ForegroundColor Cyan
+Write-Host "  SQL Console  : http://localhost:8080/h2-console" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "  Press Ctrl+C to stop the server." -ForegroundColor DarkGray
 Write-Host ""

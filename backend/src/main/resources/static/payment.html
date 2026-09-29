@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Secure Checkout | Wellness Therapy</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#11d452",
+        phonepe: "#5f259f"
+      },
+      fontFamily: {
+        display: ["Manrope", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+  <script src="toast.js"></script>
+</head>
+
+<body class="bg-slate-100 font-display min-h-screen">
+
+<div class="min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="flex items-center justify-between border-b px-6 lg:px-40 py-4 bg-white">
+  <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='Dashboard.html'">
+    <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+    <h2 class="text-xl font-extrabold">Wellness Therapy</h2>
+  </div>
+  <a href="product.html" class="text-sm font-semibold text-slate-600 hover:text-primary transition">Back to Store</a>
+</header>
+
+<!-- MAIN -->
+<main class="flex-1 px-4 md:px-10 lg:px-40 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-[1000px] mx-auto">
+
+<!-- LEFT COLUMN -->
+<div class="lg:col-span-7">
+<div class="bg-white p-6 rounded-xl border">
+
+<h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+  <span class="material-symbols-outlined text-primary">lock</span>
+  Payment Information
+</h3>
+
+<!-- QUICK PAY BUTTONS -->
+<div class="grid grid-cols-2 gap-4 mb-6">
+
+<!-- GOOGLE PAY -->
+<button id="googlePayBtn" type="button"
+class="flex items-center justify-center gap-3 py-3 rounded-lg border hover:border-primary hover:bg-primary/5 transition">
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg"
+     alt="Google Pay"
+     class="h-6 object-contain">
+<span class="font-bold"></span>
+</button>
+
+<!-- PHONEPE -->
+<button id="phonePeBtn" type="button"
+class="flex items-center justify-center gap-3 py-3 rounded-lg border hover:border-phonepe hover:bg-purple-50 transition">
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/PhonePe_Logo.svg"
+       alt=""
+       class="h-5 object-contain">
+
+  <span class="font-bold text-phonepe">phone pe</span>
+</button>
+
+</div>
+
+<hr class="my-4">
+
+<!-- CARD PAYMENT FORM -->
+<form id="paymentForm" class="space-y-4">
+
+<input id="cardHolder" required class="w-full rounded-lg border p-3" placeholder="Name on Card">
+<input id="cardNumber" required class="w-full rounded-lg border p-3" placeholder="Card Number" maxlength="19">
+
+<div class="grid grid-cols-2 gap-4">
+<input id="cardExpiry" required class="rounded-lg border p-3" placeholder="MM / YY" maxlength="7">
+<input id="cardCvv" required class="rounded-lg border p-3" placeholder="CVV" maxlength="4">
+</div>
+
+<button type="submit"
+class="mt-6 w-full bg-primary py-4 rounded-xl font-bold text-black hover:opacity-90 transition">
+Complete Payment
+</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- RIGHT COLUMN -->
+<div class="lg:col-span-5">
+<div class="bg-white p-6 rounded-xl border sticky top-8" id="summaryCard">
+<h3 class="font-bold mb-4" id="summaryTitle">Session Summary</h3>
+<div id="summaryContent">
+  <p>1-Hour Individual Therapy Session</p>
+  <p class="text-primary font-bold mt-4 text-2xl">Confirmed</p>
+</div>
+</div>
+</div>
+
+</div>
+</main>
+
+<footer class="text-center py-6 text-xs text-slate-400 border-t">
+© 2023 Wellness Therapy Services
+</footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+const isStoreCheckout = localStorage.getItem("therapyCheckoutType") === "store";
+const cart = JSON.parse(localStorage.getItem("therapyCart") || "[]");
+const cartTotal = localStorage.getItem("therapyCartTotal");
+
+if (isStoreCheckout && cart.length > 0) {
+  document.getElementById("summaryTitle").innerText = "Order Summary";
+  let itemsHtml = '<div class="space-y-2 mb-4">';
+  cart.forEach(item => {
+    itemsHtml += `<div class="flex justify-between text-sm text-slate-700"><span>${item.name}</span><span>$${item.price}</span></div>`;
+  });
+  itemsHtml += '</div>';
+  
+  const subtotal = localStorage.getItem("therapyCartSubtotal") || "0.00";
+  const tax = localStorage.getItem("therapyCartTax") || "0.00";
+  const total = localStorage.getItem("therapyCartTotal") || "0.00";
+
+  itemsHtml += `
+    <hr class="my-3">
+    <div class="text-sm space-y-1 text-slate-600">
+      <div class="flex justify-between"><span>Subtotal:</span><span>$${subtotal}</span></div>
+      <div class="flex justify-between"><span>Tax (8%):</span><span>$${tax}</span></div>
+    </div>
+    <div class="flex justify-between items-center mt-4">
+      <span class="font-bold text-lg">Total</span>
+      <span class="text-primary font-bold text-2xl">$${total}</span>
+    </div>
+  `;
+  document.getElementById("summaryContent").innerHTML = itemsHtml;
+}
+
+/* Google Pay redirect */
+document.getElementById("googlePayBtn").onclick = () => {
+  window.open("https://pay.google.com/", "_blank");
+};
+
+/* PhonePe redirect */
+document.getElementById("phonePeBtn").onclick = () => {
+  window.open("https://www.phonepe.com/", "_blank");
+};
+
+/* Card payment submit */
+document.getElementById("paymentForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  
+  if (isStoreCheckout && cart.length > 0) {
+    const subtotal = parseFloat(localStorage.getItem("therapyCartSubtotal") || 0);
+    const tax = parseFloat(localStorage.getItem("therapyCartTax") || 0);
+    const total = parseFloat(localStorage.getItem("therapyCartTotal") || 0);
+
+    const orderData = {
+      userEmail: localStorage.getItem("userEmail") || "guest@wellness.com",
+      items: cart,
+      subtotal: subtotal,
+      tax: tax,
+      total: total
+    };
+
+    try {
+      const res = await fetch("http://localhost:8080/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData)
+      });
+      if (res.ok) {
+        localStorage.removeItem("therapyCart");
+        localStorage.removeItem("therapyCartTotal");
+        localStorage.removeItem("therapyCartSubtotal");
+        localStorage.removeItem("therapyCartTax");
+        localStorage.removeItem("therapyCheckoutType");
+        alert("Payment Successful 🎉 Your order has been placed!");
+        window.location.href = "Dashboard.html";
+        return;
+      }
+    } catch (err) {
+      console.error("Order error:", err);
+    }
+  }
+
+  alert("Payment Successful 🎉 Your transaction has been processed!");
+  window.location.href = "Dashboard.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -195,11 +195,14 @@ font-size:14px;
 }
 
 </style>
+  <script src="toast.js"></script>
 </head>
 
 <body>
 
-<div class="header">Practitioner Portal</div>
+<div class="header" onclick="window.location.href='Dashboard.html'" style="cursor:pointer">
+  Practitioner Portal &nbsp;<span style="font-weight:normal;font-size:13px;color:#555;">(← Back to Dashboard)</span>
+</div>
 
 <div class="container">
 
@@ -209,7 +212,7 @@ font-size:14px;
 Please upload the required documents and select your specializations to complete your profile verification.
 </div>
 
-<div class="badge">Pending Verification</div>
+<div class="badge" id="verificationBadge">Pending Verification</div>
 
 <div class="section-title">Upload Your Documents</div>
 
@@ -219,16 +222,16 @@ Accepted formats: PDF, JPG, PNG. Maximum size: 10MB.
 
 <div class="upload-grid">
 
-<div class="upload-card">
+<div class="upload-card" id="licenseCard">
 <strong>Professional License</strong>
-Click to upload
-<input type="file" hidden>
+<span id="licenseStatus">Click to upload</span>
+<input type="file" id="licenseFile" hidden accept=".pdf,.jpg,.png,.jpeg">
 </div>
 
-<div class="upload-card">
+<div class="upload-card" id="idCard">
 <strong>Government ID</strong>
-Click to upload
-<input type="file" hidden>
+<span id="idStatus">Click to upload</span>
+<input type="file" id="govIdFile" hidden accept=".pdf,.jpg,.png,.jpeg">
 </div>
 
 </div>
@@ -256,63 +259,149 @@ Click to upload
 </div>
 
 <script>
-
-const specs=["Family Medicine","Pediatrics","Neurology","Oncology"];
+const userEmail = localStorage.getItem("userEmail") || "";
+const specs=["Family Medicine","Pediatrics","Neurology","Oncology","Cognitive Behavioral","Mindfulness & Meditation","Nutrition Therapy"];
 let selected=new Set();
+
+let licenseName = "";
+let idName = "";
+
+// File upload triggers
+const licenseCard = document.getElementById("licenseCard");
+const licenseInput = document.getElementById("licenseFile");
+licenseCard.addEventListener("click", () => licenseInput.click());
+licenseInput.addEventListener("change", (e) => {
+  if (e.target.files.length > 0) {
+    licenseName = e.target.files[0].name;
+    document.getElementById("licenseStatus").innerText = `📄 ${licenseName}`;
+    licenseCard.style.borderColor = "#2563eb";
+    licenseCard.style.background = "rgba(37,99,235,0.1)";
+  }
+});
+
+const idCard = document.getElementById("idCard");
+const govIdInput = document.getElementById("govIdFile");
+idCard.addEventListener("click", () => govIdInput.click());
+govIdInput.addEventListener("change", (e) => {
+  if (e.target.files.length > 0) {
+    idName = e.target.files[0].name;
+    document.getElementById("idStatus").innerText = `📄 ${idName}`;
+    idCard.style.borderColor = "#2563eb";
+    idCard.style.background = "rgba(37,99,235,0.1)";
+  }
+});
 
 const tags=document.getElementById("tags");
 const checkboxes=document.getElementById("checkboxes");
 
 specs.forEach(s=>{
-const label=document.createElement("label");
-label.innerHTML=`<input type="checkbox"> ${s}`;
-const checkbox=label.querySelector("input");
-checkbox.onchange=()=>toggleSpec(s);
-checkboxes.appendChild(label);
+  const label=document.createElement("label");
+  label.innerHTML=`<input type="checkbox"> ${s}`;
+  const checkbox=label.querySelector("input");
+  checkbox.onchange=()=>toggleSpec(s);
+  checkboxes.appendChild(label);
 });
 
 function toggleSpec(spec){
-selected.has(spec)?selected.delete(spec):selected.add(spec);
-renderTags();
-syncCheckboxes();
+  selected.has(spec)?selected.delete(spec):selected.add(spec);
+  renderTags();
+  syncCheckboxes();
 }
 
 function renderTags(){
-tags.innerHTML="";
-selected.forEach(s=>{
-const tag=document.createElement("div");
-tag.className="tag";
-tag.textContent=s+" ✕";
-tag.onclick=()=>toggleSpec(s);
-tags.appendChild(tag);
-});
+  tags.innerHTML="";
+  selected.forEach(s=>{
+    const tag=document.createElement("div");
+    tag.className="tag";
+    tag.textContent=s+" ✕";
+    tag.onclick=()=>toggleSpec(s);
+    tags.appendChild(tag);
+  });
 }
 
 function syncCheckboxes(){
-document.querySelectorAll(".checkbox-group input").forEach(cb=>{
-cb.checked=selected.has(cb.parentElement.textContent.trim());
-});
+  document.querySelectorAll(".checkbox-group input").forEach(cb=>{
+    cb.checked=selected.has(cb.parentElement.textContent.trim());
+  });
 }
 
 document.getElementById("search").oninput=e=>{
-const val=e.target.value.toLowerCase();
-document.querySelectorAll(".checkbox-group label").forEach(l=>{
-l.style.display=l.textContent.toLowerCase().includes(val)?"block":"none";
-});
+  const val=e.target.value.toLowerCase();
+  document.querySelectorAll(".checkbox-group label").forEach(l=>{
+    l.style.display=l.textContent.toLowerCase().includes(val)?"block":"none";
+  });
 };
 
-document.getElementById("submitBtn").onclick=()=>{
-if(!selected.size){
-alert("Select at least one specialization");
-return;
-}
+// Check existing verification status
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch(`http://localhost:8080/api/practitioner/verify/${encodeURIComponent(userEmail)}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.status === "Verified") {
+        const badge = document.getElementById("verificationBadge");
+        badge.innerText = "Verified Practitioner ✓";
+        badge.style.background = "#d1fae5";
+        badge.style.color = "#065f46";
+      }
+      if (data.licenseFileName) {
+        document.getElementById("licenseStatus").innerText = `📄 ${data.licenseFileName}`;
+      }
+      if (data.idFileName) {
+        document.getElementById("idStatus").innerText = `📄 ${data.idFileName}`;
+      }
+      if (data.specializations) {
+        data.specializations.split(",").map(s => s.trim()).forEach(s => {
+          if (s) selected.add(s);
+        });
+        renderTags();
+        syncCheckboxes();
+      }
+    }
+  } catch(e) {
+    console.warn("Could not check verification status", e);
+  }
+});
 
-document.getElementById("successMessage").style.display="block";
-document.getElementById("submitBtn").disabled=true;
+document.getElementById("submitBtn").onclick = async () => {
+  if(!selected.size){
+    alert("Please select at least one specialization.");
+    return;
+  }
 
-setTimeout(()=>{
-window.location.href="Booking section.html";
-},2500);
+  const payload = {
+    userEmail: userEmail,
+    specializations: Array.from(selected).join(", "),
+    licenseFileName: licenseName || "license_verified.pdf",
+    idFileName: idName || "id_verified.pdf",
+    status: "Verified"
+  };
+
+  try {
+    const res = await fetch("http://localhost:8080/api/practitioner/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      document.getElementById("successMessage").style.display="block";
+      document.getElementById("submitBtn").disabled=true;
+      const badge = document.getElementById("verificationBadge");
+      badge.innerText = "Verified Practitioner ✓";
+      badge.style.background = "#d1fae5";
+      badge.style.color = "#065f46";
+
+      setTimeout(()=>{
+        window.location.href="Booking section.html";
+      }, 1800);
+    } else {
+      alert("Failed to submit verification. Please try again.");
+    }
+  } catch(err) {
+    console.error("Verification error:", err);
+    alert("Could not reach backend server.");
+  }
 };
 
 </script>

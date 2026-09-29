@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -25,6 +25,7 @@ tailwind.config = {
   }
 }
 </script>
+  <script src="toast.js"></script>
 </head>
 
 <body class="bg-slate-100 font-display min-h-screen">
@@ -33,10 +34,11 @@ tailwind.config = {
 
 <!-- HEADER -->
 <header class="flex items-center justify-between border-b px-6 lg:px-40 py-4 bg-white">
-  <div class="flex items-center gap-2">
+  <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='Dashboard.html'">
     <span class="material-symbols-outlined text-primary text-3xl">spa</span>
     <h2 class="text-xl font-extrabold">Wellness Therapy</h2>
   </div>
+  <a href="product.html" class="text-sm font-semibold text-slate-600 hover:text-primary transition">Back to Store</a>
 </header>
 
 <!-- MAIN -->
@@ -82,16 +84,16 @@ class="flex items-center justify-center gap-3 py-3 rounded-lg border hover:borde
 <!-- CARD PAYMENT FORM -->
 <form id="paymentForm" class="space-y-4">
 
-<input required class="w-full rounded-lg border p-3" placeholder="Name on Card">
-<input required class="w-full rounded-lg border p-3" placeholder="Card Number">
+<input id="cardHolder" required class="w-full rounded-lg border p-3" placeholder="Name on Card">
+<input id="cardNumber" required class="w-full rounded-lg border p-3" placeholder="Card Number" maxlength="19">
 
 <div class="grid grid-cols-2 gap-4">
-<input required class="rounded-lg border p-3" placeholder="MM / YY">
-<input required class="rounded-lg border p-3" placeholder="CVV">
+<input id="cardExpiry" required class="rounded-lg border p-3" placeholder="MM / YY" maxlength="7">
+<input id="cardCvv" required class="rounded-lg border p-3" placeholder="CVV" maxlength="4">
 </div>
 
 <button type="submit"
-class="mt-6 w-full bg-primary py-4 rounded-xl font-bold text-black">
+class="mt-6 w-full bg-primary py-4 rounded-xl font-bold text-black hover:opacity-90 transition">
 Complete Payment
 </button>
 
@@ -102,10 +104,12 @@ Complete Payment
 
 <!-- RIGHT COLUMN -->
 <div class="lg:col-span-5">
-<div class="bg-white p-6 rounded-xl border sticky top-8">
-<h3 class="font-bold mb-4">Session Summary</h3>
-<p>1-Hour Individual Therapy Session</p>
-<p class="text-primary font-bold mt-4 text-2xl">Confirmed</p>
+<div class="bg-white p-6 rounded-xl border sticky top-8" id="summaryCard">
+<h3 class="font-bold mb-4" id="summaryTitle">Session Summary</h3>
+<div id="summaryContent">
+  <p>1-Hour Individual Therapy Session</p>
+  <p class="text-primary font-bold mt-4 text-2xl">Confirmed</p>
+</div>
 </div>
 </div>
 
@@ -120,20 +124,86 @@ Complete Payment
 
 <!-- JAVASCRIPT -->
 <script>
+const isStoreCheckout = localStorage.getItem("therapyCheckoutType") === "store";
+const cart = JSON.parse(localStorage.getItem("therapyCart") || "[]");
+const cartTotal = localStorage.getItem("therapyCartTotal");
+
+if (isStoreCheckout && cart.length > 0) {
+  document.getElementById("summaryTitle").innerText = "Order Summary";
+  let itemsHtml = '<div class="space-y-2 mb-4">';
+  cart.forEach(item => {
+    itemsHtml += `<div class="flex justify-between text-sm text-slate-700"><span>${item.name}</span><span>$${item.price}</span></div>`;
+  });
+  itemsHtml += '</div>';
+  
+  const subtotal = localStorage.getItem("therapyCartSubtotal") || "0.00";
+  const tax = localStorage.getItem("therapyCartTax") || "0.00";
+  const total = localStorage.getItem("therapyCartTotal") || "0.00";
+
+  itemsHtml += `
+    <hr class="my-3">
+    <div class="text-sm space-y-1 text-slate-600">
+      <div class="flex justify-between"><span>Subtotal:</span><span>$${subtotal}</span></div>
+      <div class="flex justify-between"><span>Tax (8%):</span><span>$${tax}</span></div>
+    </div>
+    <div class="flex justify-between items-center mt-4">
+      <span class="font-bold text-lg">Total</span>
+      <span class="text-primary font-bold text-2xl">$${total}</span>
+    </div>
+  `;
+  document.getElementById("summaryContent").innerHTML = itemsHtml;
+}
+
 /* Google Pay redirect */
 document.getElementById("googlePayBtn").onclick = () => {
-  window.location.href = "https://pay.google.com/";
+  window.open("https://pay.google.com/", "_blank");
 };
 
 /* PhonePe redirect */
 document.getElementById("phonePeBtn").onclick = () => {
-  window.location.href = "https://www.phonepe.com/";
+  window.open("https://www.phonepe.com/", "_blank");
 };
 
 /* Card payment submit */
-document.getElementById("paymentForm").addEventListener("submit", function(e){
+document.getElementById("paymentForm").addEventListener("submit", async function(e){
   e.preventDefault();
-  alert("Payment Successful 🎉");
+  
+  if (isStoreCheckout && cart.length > 0) {
+    const subtotal = parseFloat(localStorage.getItem("therapyCartSubtotal") || 0);
+    const tax = parseFloat(localStorage.getItem("therapyCartTax") || 0);
+    const total = parseFloat(localStorage.getItem("therapyCartTotal") || 0);
+
+    const orderData = {
+      userEmail: localStorage.getItem("userEmail") || "guest@wellness.com",
+      items: cart,
+      subtotal: subtotal,
+      tax: tax,
+      total: total
+    };
+
+    try {
+      const res = await fetch("http://localhost:8080/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData)
+      });
+      if (res.ok) {
+        localStorage.removeItem("therapyCart");
+        localStorage.removeItem("therapyCartTotal");
+        localStorage.removeItem("therapyCartSubtotal");
+        localStorage.removeItem("therapyCartTax");
+        localStorage.removeItem("therapyCheckoutType");
+        alert("Payment Successful 🎉 Your order has been placed!");
+        window.location.href = "Dashboard.html";
+        return;
+      }
+    } catch (err) {
+      console.error("Order error:", err);
+    }
+  }
+
+  alert("Payment Successful 🎉 Your transaction has been processed!");
+  window.location.href = "Dashboard.html";
 });
 </script>
 

@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Health</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+  <script src="toast.js"></script>
+</head>
+
+<body class="bg-[#f5f7f9] font-sans">
+
+<div class="max-w-[420px] mx-auto bg-white min-h-screen rounded-xl shadow overflow-hidden">
+
+<!-- HEADER -->
+<div class="flex items-center justify-between px-4 py-3 border-b">
+  <div class="flex items-center gap-2">
+    <a href="Home.html" class="text-gray-600 hover:text-teal-600 mr-1" title="Back to Home">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <img src="https://i.pravatar.cc/40" class="w-9 h-9 rounded-full">
+    <div>
+      <p class="text-sm font-bold">Global Health</p>
+      <p class="text-[10px] text-teal-600">OVERVIEW DASHBOARD</p>
+    </div>
+  </div>
+  <span class="material-symbols-outlined cursor-pointer" onclick="alert('3 Active Global Alerts in your region')">notifications</span>
+</div>
+
+<!-- SEARCH -->
+<div class="px-4 py-3">
+  <div class="flex items-center bg-gray-100 rounded-full px-4 py-2">
+    <span class="material-symbols-outlined text-gray-500 text-sm">search</span>
+    <input id="globalSearch" class="bg-transparent outline-none px-2 text-sm w-full" placeholder="Search country, region or disease...">
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="flex gap-2 px-4 overflow-x-auto">
+  <button class="bg-teal-600 text-white px-4 py-1 rounded-full text-xs flex items-center gap-1">
+    🌍 Worldwide
+  </button>
+  <button class="bg-gray-100 px-4 py-1 rounded-full text-xs">Outbreaks ⌄</button>
+  <button class="bg-gray-100 px-4 py-1 rounded-full text-xs">Vaccination ⌄</button>
+</div>
+
+<!-- MAP -->
+<div class="px-4 py-4">
+  <div class="relative bg-gray-200 rounded-xl h-52 flex items-center justify-center">
+    <span class="text-gray-500">300 × 300</span>
+
+    <div class="absolute right-3 bottom-3 flex flex-col gap-2">
+      <button onclick="alert('Zoom In')" class="bg-white p-2 rounded-full shadow">+</button>
+      <button onclick="alert('Zoom Out')" class="bg-white p-2 rounded-full shadow">−</button>
+    </div>
+
+    <div class="absolute top-3 left-3 bg-white text-xs px-3 py-1 rounded-full shadow">
+      🔴 LIVE HEATMAP
+    </div>
+  </div>
+</div>
+
+<!-- CARDS -->
+<div class="grid grid-cols-2 gap-3 px-4">
+  <div class="bg-white rounded-xl shadow p-3">
+    <p class="text-xs text-gray-500">ACTIVE OUTBREAKS</p>
+    <p class="text-xl font-bold">12 <span class="text-red-500 text-xs">+2%</span></p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-3">
+    <p class="text-xs text-gray-500">GLOBAL VAX AVG</p>
+    <p class="text-xl font-bold">68.4% <span class="text-green-600 text-xs">+0.5%</span></p>
+  </div>
+</div>
+
+<!-- EMERGENCY -->
+<div onclick="alert('Emergency Alert: Active dengue vigilance and seasonal vector control in effect.')" class="mx-4 mt-4 bg-red-100 rounded-xl p-4 flex items-center justify-between cursor-pointer">
+  <div class="flex items-center gap-3">
+    ⚠
+    <div>
+      <p class="text-sm font-bold text-red-700">Emergency Alerts</p>
+      <p class="text-xs text-red-600">3 urgent notifications require review</p>
+    </div>
+  </div>
+  >
+</div>
+
+<!-- REGIONS -->
+<div class="px-4 mt-6">
+  <div class="flex justify-between mb-2">
+    <p class="font-bold">Regional Risk Levels</p>
+    <button class="text-teal-600 text-sm" onclick="alert('Showing all registered regions.')">View All</button>
+  </div>
+
+  <div id="regionsContainer">
+    <div class="region-card bg-white p-3 rounded-xl shadow mb-2 flex justify-between">
+      <div>
+        <p class="font-bold text-sm">Southeast Asia</p>
+        <p class="text-xs text-gray-500">Moderate Risk · Dengue Focus</p>
+      </div>
+      <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full">Elevated</span>
+    </div>
+
+    <div class="region-card bg-white p-3 rounded-xl shadow mb-2 flex justify-between">
+      <div>
+        <p class="font-bold text-sm">Sub-Saharan Africa</p>
+        <p class="text-xs text-gray-500">Critical Risk · Multiple Vector</p>
+      </div>
+      <span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded-full">Critical</span>
+    </div>
+
+    <div class="region-card bg-white p-3 rounded-xl shadow mb-24 flex justify-between">
+      <div>
+        <p class="font-bold text-sm">Western Europe</p>
+        <p class="text-xs text-gray-500">Low Risk · Seasonal Flu</p>
+      </div>
+      <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">Stable</span>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-3 text-xs">
+
+  <a href="Global Health.html" class="flex flex-col items-center text-teal-600">
+    <span class="material-symbols-outlined">grid_view</span>
+    Overview
+  </a>
+
+  <a href="Home.html" class="flex flex-col items-center text-gray-400">
+    <span class="material-symbols-outlined">map</span>
+    Analytics
+  </a>
+
+  <a href="Medicalhistory.html" class="flex flex-col items-center text-gray-400">
+    <span class="material-symbols-outlined">lab_profile</span>
+    Reports
+  </a>
+
+  <a href="Settings.html" class="flex flex-col items-center text-gray-400">
+    <span class="material-symbols-outlined">settings</span>
+    Settings
+  </a>
+
+</div>
+
+</div>
+
+<script>
+document.getElementById("globalSearch")?.addEventListener("input", (e) => {
+  const query = e.target.value.toLowerCase().trim();
+  const cards = document.querySelectorAll(".region-card");
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = (!query || text.includes(query)) ? "flex" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
+

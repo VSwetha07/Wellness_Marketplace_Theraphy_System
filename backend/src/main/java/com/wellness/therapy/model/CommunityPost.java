@@ -1,18 +1,45 @@
 package com.wellness.therapy.model;
 
+import jakarta.persistence.*;
 import lombok.Data;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
-@Document(collection = "posts")
+@Entity
+@Table(name = "community_posts")
 public class CommunityPost {
     @Id
-    private String _id; // Used _id to map easily with frontend's post._id
-    private String author; // Email or name
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String author;
+
+    @Column(columnDefinition = "TEXT")
     private String content;
-    private List<String> tags;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "post_tags", joinColumns = @JoinColumn(name = "post_id"))
+    @Column(name = "tag")
+    private List<String> tags = new ArrayList<>();
+
     private int upvotes = 0;
-    private List<String> replies;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "post_replies", joinColumns = @JoinColumn(name = "post_id"))
+    @Column(name = "reply", columnDefinition = "TEXT")
+    private List<String> replies = new ArrayList<>();
+
+    // Backward compatibility for frontend using post._id
+    public String get_id() {
+        return id != null ? id.toString() : null;
+    }
+
+    public void set_id(String _id) {
+        if (_id != null && !_id.isEmpty()) {
+            try {
+                this.id = Long.parseLong(_id);
+            } catch (Exception ignored) {}
+        }
+    }
 }

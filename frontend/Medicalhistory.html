@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
@@ -34,6 +34,7 @@
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
     </style>
+  <script src="toast.js"></script>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
@@ -41,17 +42,17 @@
 <!-- Top Navigation Bar -->
 <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-3 bg-white dark:bg-background-dark sticky top-0 z-50">
 <div class="flex items-center gap-8">
-<div class="flex items-center gap-4 text-primary">
+<div class="flex items-center gap-4 text-primary cursor-pointer" onclick="window.location.href='Dashboard.html'">
 <div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg">
 <span class="material-symbols-outlined text-primary">health_metrics</span>
 </div>
 <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">HealthAI</h2>
 </div>
 <div class="hidden md:flex items-center gap-9">
-<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
-<a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary pb-1" href="#">Medical History</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Analytics</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">AI Insights</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="Dashboard.html">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary pb-1" href="Medicalhistory.html">Medical History</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="Dashboard.html">Analytics</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="Dashboard.html">AI Insights</a>
 </div>
 </div>
 <div class="flex flex-1 justify-end gap-6 items-center">
@@ -60,13 +61,13 @@
 <div class="text-slate-500 flex border-none items-center justify-center pl-4 rounded-l-lg" data-icon="MagnifyingGlass">
 <span class="material-symbols-outlined text-xl">search</span>
 </div>
-<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 h-full placeholder:text-slate-500 px-4 text-base font-normal" placeholder="Search records..." value=""/>
+<input id="recordSearchInput" class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 h-full placeholder:text-slate-500 px-4 text-base font-normal" placeholder="Search records..." value=""/>
 </div>
 </label>
-<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-[0.015em] hover:bg-primary/90 transition-all">
+<button id="exportRecordsBtn" class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-[0.015em] hover:bg-primary/90 transition-all">
 <span class="truncate">Export Records</span>
 </button>
-<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF-q53DoDdrV_kO0bV1qwWUmr0-HiPAU0j0HXqf3eJEEmsGPNJTZKjyloHjlSm6uQ1miQi_4zK6jrpIMWriva9WHC5KxR7_436hdKR5_Vn2YzYRmKClAbyVOjSN67dTDAebgKGEwWlvCpQTevIYgK7cNsqMogDBEuaRzA2QHMhx3gB8vJmDWDZCCq-ZJbEgXzGccrI2SlX2lEe6jUwudCL_NrBLz_88OcgGZk6_hDeC0Y96r0bfdmSEOQuJaPlDvAG_og5tStfhEg");'></div>
+<div onclick="window.location.href='profile.html'" class="cursor-pointer bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF-q53DoDdrV_kO0bV1qwWUmr0-HiPAU0j0HXqf3eJEEmsGPNJTZKjyloHjlSm6uQ1miQi_4zK6jrpIMWriva9WHC5KxR7_436hdKR5_Vn2YzYRmKClAbyVOjSN67dTDAebgKGEwWlvCpQTevIYgK7cNsqMogDBEuaRzA2QHMhx3gB8vJmDWDZCCq-ZJbEgXzGccrI2SlX2lEe6jUwudCL_NrBLz_88OcgGZk6_hDeC0Y96r0bfdmSEOQuJaPlDvAG_og5tStfhEg");'></div>
 </div>
 </header>
 <main class="flex-1 flex justify-center py-8">
@@ -77,15 +78,15 @@
 <h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Medical History Overview</h1>
 <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
 <span class="material-symbols-outlined text-base">sync</span>
-<p>Last synced with OpenFDA and WHO: 2 hours ago</p>
+<p>Last synced with Health Records System: Just now</p>
 </div>
 </div>
 <div class="flex gap-3">
-<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+<button id="shareDoctorBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
 <span class="material-symbols-outlined text-lg">share</span>
 <span class="truncate">Share with Doctor</span>
 </button>
-<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all">
+<button id="addRecordBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all">
 <span class="material-symbols-outlined text-lg">add</span>
 <span class="truncate">Add Record</span>
 </button>
@@ -98,28 +99,28 @@
 <p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Active Medications</p>
 <span class="material-symbols-outlined text-primary">pill</span>
 </div>
-<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">4</p>
+<p id="count-medications" class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">4</p>
 </div>
 <div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark shadow-sm">
 <div class="flex justify-between items-start">
 <p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Past Diagnoses</p>
 <span class="material-symbols-outlined text-primary">stethoscope</span>
 </div>
-<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">12</p>
+<p id="count-diagnoses" class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">12</p>
 </div>
 <div class="flex flex-col gap-2 rounded-xl p-6 border border-red-200/50 dark:border-red-900/30 bg-red-50/50 dark:bg-red-900/10 shadow-sm">
 <div class="flex justify-between items-start">
 <p class="text-red-600 dark:text-red-400 text-sm font-medium uppercase tracking-wider">Allergies</p>
 <span class="material-symbols-outlined text-red-500">warning</span>
 </div>
-<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">2</p>
+<p id="count-allergies" class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">2</p>
 </div>
 <div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark shadow-sm">
 <div class="flex justify-between items-start">
 <p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Surgeries</p>
 <span class="material-symbols-outlined text-primary">medical_services</span>
 </div>
-<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">3</p>
+<p id="count-surgeries" class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">3</p>
 </div>
 </div>
 <!-- Main Grid Layout -->
@@ -355,100 +356,251 @@
 </div>
 </div>
 <script>
-window.addEventListener("DOMContentLoaded", async () => {
-    const email = localStorage.getItem("userEmail") || "demo@example.com";
-    try {
-        const res = await fetch("http://localhost:8080/api/medical-history?email=" + encodeURIComponent(email));
-        if (res.ok) {
-            const history = await res.json();
-            
-            // Render Medications
-            if (history.medications && history.medications.length > 0) {
-                const medBody = document.getElementById("medications-body");
-                medBody.innerHTML = history.medications.map(med => `
+let currentHistory = null;
+
+function renderAll(history, searchTerm = "") {
+    if (!history) return;
+    const term = searchTerm.toLowerCase().trim();
+
+    // Stats
+    const medCount = history.medications ? history.medications.length : 0;
+    const diagCount = history.diagnoses ? history.diagnoses.length : 0;
+    const allergyCount = history.allergies ? history.allergies.length : 0;
+    const surgCount = history.surgeries ? history.surgeries.length : 0;
+
+    if (document.getElementById("count-medications")) document.getElementById("count-medications").innerText = medCount;
+    if (document.getElementById("count-diagnoses")) document.getElementById("count-diagnoses").innerText = diagCount;
+    if (document.getElementById("count-allergies")) document.getElementById("count-allergies").innerText = allergyCount;
+    if (document.getElementById("count-surgeries")) document.getElementById("count-surgeries").innerText = surgCount;
+
+    // Render Medications
+    if (history.medications) {
+        const medBody = document.getElementById("medications-body");
+        if (medBody) {
+            const filteredMeds = history.medications.filter(m => !term || (m.name && m.name.toLowerCase().includes(term)) || (m.dosage && m.dosage.toLowerCase().includes(term)));
+            if (filteredMeds.length === 0 && term) {
+                medBody.innerHTML = `<tr><td colspan="4" class="px-6 py-4 text-slate-400 text-sm italic">No medications matching "${term}"</td></tr>`;
+            } else {
+                medBody.innerHTML = filteredMeds.map(med => `
                   <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                       <td class="px-6 py-4 text-slate-900 dark:text-white text-sm font-semibold">${med.name}</td>
-                      <td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm">${med.dosage}</td>
-                      <td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm">${med.frequency}</td>
+                      <td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm">${med.dosage || ""}</td>
+                      <td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm">${med.frequency || ""}</td>
                       <td class="px-6 py-4 text-right">
-                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">${med.source}</span>
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">${med.source || "Prescribed"}</span>
                       </td>
                   </tr>
                 `).join("");
             }
-            
-            // Render Diagnoses
-            if (history.diagnoses && history.diagnoses.length > 0) {
-                const diagGrid = document.getElementById("diagnoses-grid");
-                diagGrid.innerHTML = history.diagnoses.map(diag => `
-                  <div class="flex items-start gap-4 p-4 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
-                      <div class="size-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary">
-                          <span class="material-symbols-outlined">heart_check</span>
-                      </div>
-                      <div class="flex-1">
-                          <div class="flex justify-between">
-                              <p class="text-slate-900 dark:text-white font-bold">${diag.name}</p>
-                              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">${diag.year}</span>
-                          </div>
-                          <p class="text-slate-500 dark:text-slate-400 text-sm">${diag.notes || ""}</p>
-                      </div>
-                  </div>
-                `).join("") + `
-                  <div class="flex items-center justify-center p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-all cursor-pointer group">
-                      <p class="text-slate-400 dark:text-slate-500 text-sm font-medium flex items-center gap-2 group-hover:text-primary">
-                          <span class="material-symbols-outlined">history</span> View all ${history.diagnoses.length} diagnoses
-                      </p>
-                  </div>
-                `;
-            }
+        }
+    }
 
-            // Render Surgeries
-            if (history.surgeries && history.surgeries.length > 0) {
-                const surgList = document.getElementById("surgeries-list");
-                surgList.innerHTML = history.surgeries.map(surg => `
-                  <div class="relative">
-                      <div class="absolute -left-[41px] top-1 size-5 rounded-full border-4 border-white dark:border-background-dark bg-primary"></div>
-                      <div>
-                          <p class="text-slate-900 dark:text-white font-bold">${surg.name}</p>
-                          <p class="text-slate-500 dark:text-slate-400 text-xs">${surg.date || ""}</p>
-                          <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">${surg.notes || ""}</p>
-                      </div>
+    // Render Diagnoses
+    if (history.diagnoses) {
+        const diagGrid = document.getElementById("diagnoses-grid");
+        if (diagGrid) {
+            const filteredDiags = history.diagnoses.filter(d => !term || (d.name && d.name.toLowerCase().includes(term)) || (d.notes && d.notes.toLowerCase().includes(term)));
+            diagGrid.innerHTML = filteredDiags.map(diag => `
+              <div class="flex items-start gap-4 p-4 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+                  <div class="size-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined">heart_check</span>
                   </div>
-                `).join("");
-            }
+                  <div class="flex-1">
+                      <div class="flex justify-between">
+                          <p class="text-slate-900 dark:text-white font-bold">${diag.name}</p>
+                          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">${diag.year || ""}</span>
+                      </div>
+                      <p class="text-slate-500 dark:text-slate-400 text-sm">${diag.notes || ""}</p>
+                  </div>
+              </div>
+            `).join("") + `
+              <div class="flex items-center justify-center p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-all cursor-pointer group">
+                  <p class="text-slate-400 dark:text-slate-500 text-sm font-medium flex items-center gap-2 group-hover:text-primary">
+                      <span class="material-symbols-outlined">history</span> Showing ${filteredDiags.length} of ${history.diagnoses.length} diagnoses
+                  </p>
+              </div>
+            `;
+        }
+    }
 
-            // Render Allergies
-            if (history.allergies && history.allergies.length > 0) {
-                const allergiesList = document.getElementById("allergies-list");
-                allergiesList.innerHTML = history.allergies.map(all => `
-                  <div class="flex flex-col gap-1">
-                      <div class="flex justify-between items-center">
-                          <span class="text-slate-900 dark:text-white font-bold">${all.name}</span>
-                          <span class="px-2 py-0.5 rounded ${all.severity.toLowerCase().includes("high") ? "bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400" : "bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400"} text-[10px] font-black uppercase">${all.severity}</span>
-                      </div>
-                      <p class="text-slate-500 dark:text-slate-400 text-xs">${all.reaction || ""}</p>
+    // Render Surgeries
+    if (history.surgeries) {
+        const surgList = document.getElementById("surgeries-list");
+        if (surgList) {
+            surgList.innerHTML = history.surgeries.map(surg => `
+              <div class="relative">
+                  <div class="absolute -left-[41px] top-1 size-5 rounded-full border-4 border-white dark:border-background-dark bg-primary"></div>
+                  <div>
+                      <p class="text-slate-900 dark:text-white font-bold">${surg.name}</p>
+                      <p class="text-slate-500 dark:text-slate-400 text-xs">${surg.date || ""}</p>
+                      <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">${surg.notes || ""}</p>
                   </div>
-                `).join("");
-            }
+              </div>
+            `).join("");
+        }
+    }
 
-            // Render Family History
-            if (history.familyHistory && history.familyHistory.length > 0) {
-                const familyList = document.getElementById("family-history-list");
-                familyList.innerHTML = history.familyHistory.map(f => `
-                  <div class="flex items-center gap-4">
-                      <div class="size-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                          <span class="material-symbols-outlined text-slate-500">family_restroom</span>
-                      </div>
-                      <div>
-                          <p class="text-slate-900 dark:text-white text-sm font-bold">${f.relation}</p>
-                          <p class="text-slate-500 dark:text-slate-400 text-xs">${f.condition}, ${f.onsetAge}</p>
-                      </div>
+    // Render Allergies
+    if (history.allergies) {
+        const allergiesList = document.getElementById("allergies-list");
+        if (allergiesList) {
+            allergiesList.innerHTML = history.allergies.map(all => `
+              <div class="flex flex-col gap-1">
+                  <div class="flex justify-between items-center">
+                      <span class="text-slate-900 dark:text-white font-bold">${all.name}</span>
+                      <span class="px-2 py-0.5 rounded ${all.severity && all.severity.toLowerCase().includes("high") ? "bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400" : "bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400"} text-[10px] font-black uppercase">${all.severity || "Moderate"}</span>
                   </div>
-                `).join("");
-            }
+                  <p class="text-slate-500 dark:text-slate-400 text-xs">${all.reaction || ""}</p>
+              </div>
+            `).join("");
+        }
+    }
+
+    // Render Family History
+    if (history.familyHistory) {
+        const familyList = document.getElementById("family-history-list");
+        if (familyList) {
+            familyList.innerHTML = history.familyHistory.map(f => `
+              <div class="flex items-center gap-4">
+                  <div class="size-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-slate-500">family_restroom</span>
+                  </div>
+                  <div>
+                      <p class="text-slate-900 dark:text-white text-sm font-bold">${f.relation}</p>
+                      <p class="text-slate-500 dark:text-slate-400 text-xs">${f.condition}, ${f.onsetAge || ""}</p>
+                  </div>
+              </div>
+            `).join("");
+        }
+    }
+}
+
+window.addEventListener("DOMContentLoaded", async () => {
+    const email = localStorage.getItem("userEmail") || "";
+    try {
+        const res = await fetch("http://localhost:8080/api/medical-history?email=" + encodeURIComponent(email));
+        if (res.ok) {
+            currentHistory = await res.json();
+            renderAll(currentHistory);
         }
     } catch (err) {
         console.error("Could not fetch medical history", err);
+    }
+});
+
+// Search records
+const searchInput = document.getElementById("recordSearchInput");
+if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+        if (currentHistory) {
+            renderAll(currentHistory, e.target.value);
+        }
+    });
+}
+
+// Export records
+document.getElementById("exportRecordsBtn")?.addEventListener("click", () => {
+    if (!currentHistory) {
+        alert("No medical records available to export.");
+        return;
+    }
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentHistory, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", `medical_history_${currentHistory.userEmail || "patient"}.json`);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+});
+
+// Share with Doctor
+document.getElementById("shareDoctorBtn")?.addEventListener("click", () => {
+    if (!currentHistory) {
+        alert("No medical history to share yet.");
+        return;
+    }
+    const summary = `HEALTH SUMMARY for ${currentHistory.userEmail}:\n` +
+      `Active Medications (${currentHistory.medications?.length || 0}): ${currentHistory.medications?.map(m => m.name + " " + m.dosage).join(", ") || "None"}\n` +
+      `Diagnoses (${currentHistory.diagnoses?.length || 0}): ${currentHistory.diagnoses?.map(d => d.name).join(", ") || "None"}\n` +
+      `Allergies (${currentHistory.allergies?.length || 0}): ${currentHistory.allergies?.map(a => a.name + " (" + a.severity + ")").join(", ") || "None"}`;
+    
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(summary);
+        alert("📋 Medical summary copied to clipboard! You can now share it with your doctor:\n\n" + summary);
+    } else {
+        alert("Medical Summary:\n\n" + summary);
+    }
+});
+
+// Add Record
+document.getElementById("addRecordBtn")?.addEventListener("click", async () => {
+    const email = localStorage.getItem("userEmail") || "";
+    if (!currentHistory) {
+        currentHistory = {
+            userEmail: email,
+            medications: [],
+            diagnoses: [],
+            surgeries: [],
+            allergies: [],
+            familyHistory: []
+        };
+    }
+
+    const type = prompt("Choose record type to add:\n1. Medication\n2. Diagnosis\n3. Allergy\n(Enter 1, 2, or 3)", "1");
+    if (!type) return;
+
+    if (type === "1" || type.toLowerCase() === "medication") {
+        const name = prompt("Medication Name (e.g. Metformin):");
+        if (!name) return;
+        const dosage = prompt("Dosage (e.g. 500mg):") || "Standard";
+        const frequency = prompt("Frequency (e.g. Twice daily):") || "Daily";
+        currentHistory.medications.push({
+            name: name.trim(),
+            dosage: dosage.trim(),
+            frequency: frequency.trim(),
+            source: "Patient Added"
+        });
+    } else if (type === "2" || type.toLowerCase() === "diagnosis") {
+        const name = prompt("Diagnosis / Condition (e.g. Hypertension):");
+        if (!name) return;
+        const year = prompt("Year of diagnosis (e.g. 2023):") || new Date().getFullYear().toString();
+        const notes = prompt("Clinical notes:") || "Managed condition";
+        currentHistory.diagnoses.push({
+            name: name.trim(),
+            year: year.trim(),
+            notes: notes.trim()
+        });
+    } else if (type === "3" || type.toLowerCase() === "allergy") {
+        const name = prompt("Allergen (e.g. Penicillin, Peanuts):");
+        if (!name) return;
+        const severity = prompt("Severity (High, Moderate, Low):") || "Moderate";
+        const reaction = prompt("Reaction (e.g. Rash, Anaphylaxis):") || "Mild reaction";
+        currentHistory.allergies.push({
+            name: name.trim(),
+            severity: severity.trim(),
+            reaction: reaction.trim()
+        });
+    } else {
+        alert("Invalid selection. Please choose 1, 2, or 3.");
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:8080/api/medical-history", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(currentHistory)
+        });
+        if (res.ok) {
+            currentHistory = await res.json();
+            renderAll(currentHistory);
+            alert("Record added and synced with database successfully! ✅");
+        } else {
+            alert("Could not save record to database.");
+        }
+    } catch (e) {
+        console.error("Error saving medical record:", e);
+        renderAll(currentHistory);
     }
 });
 </script>

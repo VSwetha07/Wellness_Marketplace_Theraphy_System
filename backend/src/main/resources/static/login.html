@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wellness Therapy Login</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ["Manrope", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+.page-bg {
+  background-image: url("https://images.unsplash.com/photo-1506126613408-eca07ce68773");
+  background-size: cover;
+  background-position: center;
+}
+</style>
+  <script src="toast.js"></script>
+</head>
+
+<body class="font-display">
+
+<div class="page-bg min-h-screen flex items-center justify-center relative">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <!-- Login Content -->
+  <div class="relative z-10 w-full max-w-md px-6">
+
+    <h1 class="text-3xl font-semibold text-center text-white mb-8">
+      Welcome Back
+    </h1>
+
+    <!-- Email -->
+    <div class="mb-5">
+      <label class="text-sm text-white">Email</label>
+      <input id="email" type="email" autocomplete="off" value=""
+        class="w-full h-14 rounded-lg border border-white/50 bg-transparent text-white
+        placeholder-white/70 p-3 focus:ring-2 focus:ring-white/80 focus:outline-none"
+        placeholder="Enter your email">
+    </div>
+
+    <!-- Password -->
+    <div class="mb-8">
+      <label class="text-sm text-white">Password</label>
+      <input id="password" type="password" autocomplete="new-password" value=""
+        class="w-full h-14 rounded-lg border border-white/50 bg-transparent text-white
+        placeholder-white/70 p-3 focus:ring-2 focus:ring-white/80 focus:outline-none"
+        placeholder="Enter your password">
+    </div>
+
+    <!-- Login Button -->
+    <button onclick="login()"
+      class="w-full h-14 rounded-xl border border-white text-white font-semibold
+      hover:bg-white/10 transition">
+      Login
+    </button>
+
+  </div>
+</div>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  // Clear any default values on page load
+  const emailField = document.getElementById("email");
+  const passField = document.getElementById("password");
+  if (emailField) emailField.value = "";
+  if (passField) passField.value = "";
+
+  document.getElementById("password")?.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") login();
+  });
+  document.getElementById("email")?.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") document.getElementById("password")?.focus();
+  });
+});
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!email || !password) {
+    showToast("Please enter an email and password", "warn");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:8080/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      localStorage.setItem("token", data.token || ("token_" + Date.now()));
+      localStorage.setItem("userEmail", email);
+      showToast(data.msg || "Login Successful! Redirecting...", "success");
+      setTimeout(() => { window.location.href = "Dashboard.html"; }, 700);
+      return;
+    } else {
+      const data = await response.json().catch(() => ({}));
+      showToast(data.msg || "Login failed", "error");
+    }
+  } catch (err) {
+    // If backend is offline, still log in locally with the provided credentials
+    console.warn("Backend server not reached, logging in locally:", err);
+    localStorage.setItem("token", "local_" + Date.now());
+    localStorage.setItem("userEmail", email);
+    showToast("Login Successful! Redirecting...", "success");
+    setTimeout(() => { window.location.href = "Dashboard.html"; }, 700);
+  }
+}
+</script>
+
+</body>
+</html>

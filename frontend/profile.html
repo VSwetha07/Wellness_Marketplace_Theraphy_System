@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -32,6 +32,7 @@ tailwind.config = {
   background-repeat: no-repeat;
 }
 </style>
+  <script src="toast.js"></script>
 </head>
 
 <body class="font-display">
@@ -47,11 +48,13 @@ tailwind.config = {
 
     <!-- HEADER -->
     <header class="flex items-center justify-between px-6 py-4 text-white">
-      <h2 class="text-xl font-bold">Patient Details</h2>
+      <h2 class="text-xl font-bold cursor-pointer flex items-center gap-2" onclick="window.location.href='Dashboard.html'">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Patient Details
+      </h2>
       <div class="flex items-center gap-4">
-        <span class="material-symbols-outlined">notifications</span>
-        <span class="material-symbols-outlined">settings</span>
-        <div class="w-10 h-10 rounded-full bg-white/30"></div>
+        <span class="material-symbols-outlined cursor-pointer">notifications</span>
+        <span class="material-symbols-outlined cursor-pointer" onclick="window.location.href='Settings.html'">settings</span>
+        <div class="w-10 h-10 rounded-full bg-white/30 flex items-center justify-center font-bold" id="userInitial">U</div>
       </div>
     </header>
 
@@ -71,29 +74,29 @@ tailwind.config = {
             Personal Information
           </h2>
 
-          <form class="p-6 space-y-6 text-white">
+          <form class="p-6 space-y-6 text-white" onsubmit="return false;">
             <div class="grid md:grid-cols-2 gap-6">
-              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+              <input id="firstName" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
                      placeholder="First Name">
-              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+              <input id="lastName" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
                      placeholder="Last Name">
             </div>
 
-            <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+            <input id="headline" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
                    placeholder="Professional Headline">
 
             <div class="grid md:grid-cols-2 gap-6">
-              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+              <input id="location" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
                      placeholder="Location">
-              <select class="w-full bg-transparent border border-white/40 rounded-lg p-3 text-white">
-                <option>India</option>
-                <option>USA</option>
-                <option>UK</option>
+              <select id="country" class="w-full bg-slate-800 border border-white/40 rounded-lg p-3 text-white">
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK</option>
               </select>
             </div>
 
-            <textarea rows="4"
-              class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+            <textarea id="aboutMe" rows="4"
+              class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
               placeholder="About Me"></textarea>
           </form>
         </div>
@@ -104,15 +107,15 @@ tailwind.config = {
             Contact & Social Links
           </h2>
 
-          <form class="p-6 space-y-6 text-white">
+          <form class="p-6 space-y-6 text-white" onsubmit="return false;">
             <div class="grid md:grid-cols-2 gap-6">
-              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3"
+              <input id="userEmail" class="w-full bg-white/10 border border-white/40 rounded-lg p-3 text-white cursor-not-allowed"
                      value="user@example.com" readonly>
-              <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+              <input id="website" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
                      placeholder="Website URL">
             </div>
 
-            <input class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70"
+            <input id="instagram" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
                    placeholder="Instagram ID">
           </form>
         </div>
@@ -120,11 +123,11 @@ tailwind.config = {
         <!-- ACTIONS -->
         <div class="flex justify-end gap-4 mt-8">
           <button id="skipBtn"
-            class="px-6 py-3 border border-white text-white rounded-lg hover:bg-white/10">
+            class="px-6 py-3 border border-white text-white rounded-lg hover:bg-white/10 transition">
             Skip for Now
           </button>
           <button id="saveBtn"
-            class="px-6 py-3 bg-white/90 text-black rounded-lg font-bold hover:bg-white">
+            class="px-6 py-3 bg-white/90 text-black rounded-lg font-bold hover:bg-white transition">
             Save Profile
           </button>
         </div>
@@ -135,17 +138,44 @@ tailwind.config = {
 </div>
 
 <script>
+const userEmail = localStorage.getItem("userEmail") || "";
+document.getElementById("userEmail").value = userEmail;
+
+if (userEmail) {
+  document.getElementById("userInitial").innerText = userEmail.charAt(0).toUpperCase();
+}
+
+// Load existing profile if present
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch(`http://localhost:8080/api/profile/${encodeURIComponent(userEmail)}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.firstName) document.getElementById("firstName").value = data.firstName;
+      if (data.lastName) document.getElementById("lastName").value = data.lastName;
+      if (data.headline) document.getElementById("headline").value = data.headline;
+      if (data.location) document.getElementById("location").value = data.location;
+      if (data.country) document.getElementById("country").value = data.country;
+      if (data.aboutMe) document.getElementById("aboutMe").value = data.aboutMe;
+      if (data.website) document.getElementById("website").value = data.website;
+      if (data.instagram) document.getElementById("instagram").value = data.instagram;
+    }
+  } catch(e) {
+    console.warn("Could not load existing profile", e);
+  }
+});
+
 document.getElementById("saveBtn").addEventListener("click", async () => {
-  const inputs = document.querySelectorAll("input, select, textarea");
   const data = {
-    userEmail: localStorage.getItem("userEmail") || "test@example.com",
-    firstName: inputs[0].value,
-    lastName: inputs[1].value,
-    headline: inputs[2].value,
-    location: inputs[3].value,
-    website: inputs[5].value,
-    instagram: inputs[6].value,
-    aboutMe: document.querySelector("textarea").value
+    userEmail: userEmail,
+    firstName: document.getElementById("firstName").value.trim(),
+    lastName: document.getElementById("lastName").value.trim(),
+    headline: document.getElementById("headline").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    country: document.getElementById("country").value,
+    aboutMe: document.getElementById("aboutMe").value.trim(),
+    website: document.getElementById("website").value.trim(),
+    instagram: document.getElementById("instagram").value.trim()
   };
 
   try {
@@ -155,17 +185,19 @@ document.getElementById("saveBtn").addEventListener("click", async () => {
       body: JSON.stringify(data)
     });
     if (res.ok) {
-      alert("Profile Saved!");
-      window.location.href = "verify.html";
+      alert("Profile Saved Successfully! ✨");
+      window.location.href = "Verify.html";
     } else {
-      alert("Error saving profile");
+      alert("Error saving profile. Please try again.");
     }
   } catch(e) {
     console.error(e);
+    alert("Could not connect to backend server.");
   }
 });
+
 document.getElementById("skipBtn").addEventListener("click", () => {
-  alert("Skipped!");
+  window.location.href = "Verify.html";
 });
 </script>
 

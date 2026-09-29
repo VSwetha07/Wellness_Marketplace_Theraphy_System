@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Profile Setup Page</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ["Inter", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+/* 🌿 NEW WELLNESS / THERAPY BACKGROUND IMAGE */
+.wellness-bg {
+  background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+</style>
+  <script src="toast.js"></script>
+</head>
+
+<body class="font-display">
+
+<!-- PAGE -->
+<div class="relative min-h-screen wellness-bg overflow-x-hidden">
+
+  <!-- DARK OVERLAY -->
+  <div class="absolute inset-0 bg-black/45"></div>
+
+  <!-- CONTENT -->
+  <div class="relative z-10">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between px-6 py-4 text-white">
+      <h2 class="text-xl font-bold cursor-pointer flex items-center gap-2" onclick="window.location.href='Dashboard.html'">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Patient Details
+      </h2>
+      <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined cursor-pointer">notifications</span>
+        <span class="material-symbols-outlined cursor-pointer" onclick="window.location.href='Settings.html'">settings</span>
+        <div class="w-10 h-10 rounded-full bg-white/30 flex items-center justify-center font-bold" id="userInitial">U</div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex justify-center py-10 px-4">
+      <div class="w-full max-w-4xl">
+
+        <!-- TITLE -->
+        <h1 class="text-white text-4xl font-black mb-2">Set Up Your Profile</h1>
+        <p class="text-white/80 mb-8">
+          Complete your profile to get the most out of our platform.
+        </p>
+
+        <!-- PERSONAL INFO -->
+        <div class="mb-8 bg-transparent backdrop-blur-md border border-white/25 rounded-xl shadow-lg">
+          <h2 class="text-white text-xl font-bold px-6 py-4 border-b border-white/20">
+            Personal Information
+          </h2>
+
+          <form class="p-6 space-y-6 text-white" onsubmit="return false;">
+            <div class="grid md:grid-cols-2 gap-6">
+              <input id="firstName" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+                     placeholder="First Name">
+              <input id="lastName" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+                     placeholder="Last Name">
+            </div>
+
+            <input id="headline" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+                   placeholder="Professional Headline">
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <input id="location" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+                     placeholder="Location">
+              <select id="country" class="w-full bg-slate-800 border border-white/40 rounded-lg p-3 text-white">
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK</option>
+              </select>
+            </div>
+
+            <textarea id="aboutMe" rows="4"
+              class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+              placeholder="About Me"></textarea>
+          </form>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="bg-transparent backdrop-blur-md border border-white/25 rounded-xl shadow-lg">
+          <h2 class="text-white text-xl font-bold px-6 py-4 border-b border-white/20">
+            Contact & Social Links
+          </h2>
+
+          <form class="p-6 space-y-6 text-white" onsubmit="return false;">
+            <div class="grid md:grid-cols-2 gap-6">
+              <input id="userEmail" class="w-full bg-white/10 border border-white/40 rounded-lg p-3 text-white cursor-not-allowed"
+                     value="user@example.com" readonly>
+              <input id="website" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+                     placeholder="Website URL">
+            </div>
+
+            <input id="instagram" class="w-full bg-transparent border border-white/40 rounded-lg p-3 placeholder-white/70 text-white"
+                   placeholder="Instagram ID">
+          </form>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex justify-end gap-4 mt-8">
+          <button id="skipBtn"
+            class="px-6 py-3 border border-white text-white rounded-lg hover:bg-white/10 transition">
+            Skip for Now
+          </button>
+          <button id="saveBtn"
+            class="px-6 py-3 bg-white/90 text-black rounded-lg font-bold hover:bg-white transition">
+            Save Profile
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const userEmail = localStorage.getItem("userEmail") || "";
+document.getElementById("userEmail").value = userEmail;
+
+if (userEmail) {
+  document.getElementById("userInitial").innerText = userEmail.charAt(0).toUpperCase();
+}
+
+// Load existing profile if present
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch(`http://localhost:8080/api/profile/${encodeURIComponent(userEmail)}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.firstName) document.getElementById("firstName").value = data.firstName;
+      if (data.lastName) document.getElementById("lastName").value = data.lastName;
+      if (data.headline) document.getElementById("headline").value = data.headline;
+      if (data.location) document.getElementById("location").value = data.location;
+      if (data.country) document.getElementById("country").value = data.country;
+      if (data.aboutMe) document.getElementById("aboutMe").value = data.aboutMe;
+      if (data.website) document.getElementById("website").value = data.website;
+      if (data.instagram) document.getElementById("instagram").value = data.instagram;
+    }
+  } catch(e) {
+    console.warn("Could not load existing profile", e);
+  }
+});
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  const data = {
+    userEmail: userEmail,
+    firstName: document.getElementById("firstName").value.trim(),
+    lastName: document.getElementById("lastName").value.trim(),
+    headline: document.getElementById("headline").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    country: document.getElementById("country").value,
+    aboutMe: document.getElementById("aboutMe").value.trim(),
+    website: document.getElementById("website").value.trim(),
+    instagram: document.getElementById("instagram").value.trim()
+  };
+
+  try {
+    const res = await fetch("http://localhost:8080/api/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      alert("Profile Saved Successfully! ✨");
+      window.location.href = "Verify.html";
+    } else {
+      alert("Error saving profile. Please try again.");
+    }
+  } catch(e) {
+    console.error(e);
+    alert("Could not connect to backend server.");
+  }
+});
+
+document.getElementById("skipBtn").addEventListener("click", () => {
+  window.location.href = "Verify.html";
+});
+</script>
+
+</body>
+</html>
+
+

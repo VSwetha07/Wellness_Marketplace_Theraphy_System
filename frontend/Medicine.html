@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -22,6 +22,7 @@ tailwind.config = {
 <style>
 body{font-family:Manrope,sans-serif;background:#fff;min-height:100vh}
 </style>
+  <script src="toast.js"></script>
 </head>
 
 <body class="bg-white font-display antialiased">
@@ -30,8 +31,13 @@ body{font-family:Manrope,sans-serif;background:#fff;min-height:100vh}
 
 <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-md px-6 pt-12 pb-4">
   <div class="flex items-center justify-between">
-    <h1 class="text-3xl font-bold">My Medicines</h1>
-    <button onclick="addMedicine()" class="text-primary text-[17px] font-medium">Add</button>
+    <div class="flex items-center gap-2">
+      <a href="Home.html" class="text-primary mr-2" title="Back to Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 class="text-3xl font-bold">My Medicines</h1>
+    </div>
+    <button onclick="addMedicine()" class="text-primary text-[17px] font-medium">+ Add</button>
   </div>
 </header>
 
@@ -75,7 +81,7 @@ function addMedicine(){
   div.className = "flex items-center py-5 border-b border-ios-divider";
   div.innerHTML = `
     <div class="flex size-14 overflow-hidden rounded-2xl bg-gray-50 border border-ios-divider">
-      <img src="${med.img}" class="w-full h-full object-cover">
+      <img src="${med.img}" class="w-full h-full object-cover" alt="${med.name}">
     </div>
     <div class="ml-4 flex flex-1 flex-col">
       <span class="text-[17px] font-semibold">${med.name}</span>
@@ -86,8 +92,14 @@ function addMedicine(){
   list.appendChild(div);
 
   index++;
-  if(index >= medicines.length) index = 0; // again start from first
+  if(index >= medicines.length) index = 0;
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  // Render first 2 medicines by default
+  addMedicine();
+  addMedicine();
+});
 </script>
 
 </body>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
 <title>Therapy Booking</title>
@@ -78,12 +78,14 @@ input, textarea{
 }
 
 </style>
+  <script src="toast.js"></script>
 </head>
 
 <body>
 
 <div class="container">
 
+<p style="margin-bottom: 8px;"><a href="Dashboard.html" style="color:#1aff7a; text-decoration:none; font-size:14px;">← Back to Dashboard</a></p>
 <h1>Book Your Session</h1>
 
 <!-- SUCCESS MESSAGE -->
@@ -180,24 +182,63 @@ function selectPay(btn){
   btn.classList.add("active");
 }
 
+window.addEventListener("DOMContentLoaded", async () => {
+  const email = localStorage.getItem("userEmail") || "";
+  const emailInput = document.getElementById("email");
+  const nameInput = document.getElementById("name");
+  const dateInput = document.getElementById("date");
+
+  if (emailInput) emailInput.value = email;
+  if (dateInput && !dateInput.value) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.value = tomorrow.toISOString().split("T")[0];
+  }
+
+  // Pre-select first options for smooth UX
+  if (!document.querySelector(".therapist-btn.active")) {
+    document.querySelector(".therapist-btn")?.classList.add("active");
+  }
+  if (!document.querySelector(".time-btn.active")) {
+    document.querySelector(".time-btn")?.classList.add("active");
+  }
+  if (!document.querySelector(".mode-btn.active")) {
+    document.querySelector(".mode-btn")?.classList.add("active");
+  }
+  if (!document.querySelector(".pay-btn.active")) {
+    document.querySelector(".pay-btn")?.classList.add("active");
+  }
+
+  // Pre-fill name from profile if available
+  try {
+    const res = await fetch("http://localhost:8080/api/profile/" + encodeURIComponent(email));
+    if (res.ok) {
+      const p = await res.json();
+      if (p.firstName && nameInput && !nameInput.value) {
+        nameInput.value = `${p.firstName} ${p.lastName || ''}`.trim();
+      }
+    }
+  } catch (e) {}
+});
+
 async function confirmBooking(){
   const therapistBtn = document.querySelector(".therapist-btn.active");
   const timeBtn = document.querySelector(".time-btn.active");
   const modeBtn = document.querySelector(".mode-btn.active");
   const payBtn = document.querySelector(".pay-btn.active");
   
-  const therapist = therapistBtn ? therapistBtn.innerText : "";
-  const time = timeBtn ? timeBtn.innerText : "";
-  const mode = modeBtn ? modeBtn.innerText : "";
-  const paymentMethod = payBtn ? payBtn.innerText : "";
+  const therapist = therapistBtn ? therapistBtn.innerText : "Dr. Sarah";
+  const time = timeBtn ? timeBtn.innerText : "10:00 AM";
+  const mode = modeBtn ? modeBtn.innerText : "Online";
+  const paymentMethod = payBtn ? payBtn.innerText : "Credit Card";
   
   const date = document.getElementById("date").value;
   const customerName = document.getElementById("name").value.trim();
   const customerEmail = document.getElementById("email").value.trim();
   const notes = document.getElementById("notes").value.trim();
 
-  if (!therapist || !time || !date || !customerName || !customerEmail || !mode || !paymentMethod) {
-    alert("Please fill all required fields and make selections.");
+  if (!customerName || !customerEmail || !date) {
+    alert("Please enter your name, email, and choose a date.");
     return;
   }
 
@@ -214,19 +255,18 @@ async function confirmBooking(){
       document.getElementById("success").style.display="block";
       window.scrollTo(0,0);
 
-      // 🔁 AUTO REDIRECT TO PRODUCT PAGE
+      // 🔁 AUTO REDIRECT TO PRODUCT OR DASHBOARD
       setTimeout(() => {
         window.location.href = "product.html";
-      }, 2500);
+      }, 2000);
     } else {
       alert("Failed to confirm booking.");
     }
   } catch (err) {
     console.error(err);
-    alert("Error connecting to server.");
+    alert("Error connecting to server. Is backend running?");
   }
 }
-
 </script>
 
 </body>

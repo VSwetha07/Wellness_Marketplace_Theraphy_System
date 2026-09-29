@@ -1,5 +1,5 @@
 # ============================================================
-#  start-frontend.ps1  -  Serve the frontend HTML files
+#  start-frontend.ps1  -  Serve frontend (Node.js / Pure PowerShell, NO Python)
 # ============================================================
 
 $FRONTEND = "$PSScriptRoot\frontend"
@@ -11,62 +11,33 @@ Write-Host "   Therapy System  -  Frontend Startup  " -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
-# Prefer Python HTTP server (usually available)
-$pythonCmd = $null
-foreach ($cmd in @("python", "python3", "py")) {
+# Check for Node.js
+$nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+
+if ($nodeCmd) {
     try {
-        $ver = & $cmd --version 2>&1
-        if ($ver -match "Python") {
-            $pythonCmd = $cmd
-            Write-Host "[OK] Python detected: $ver" -ForegroundColor Green
-            break
-        }
+        $nodeVer = & node --version
+        Write-Host "[OK] Node detected: $nodeVer" -ForegroundColor Green
+        Write-Host ""
+        Write-Host "[INFO] Serving frontend at http://localhost:$PORT" -ForegroundColor Cyan
+        Write-Host "[INFO] Open: http://localhost:$PORT/login.html" -ForegroundColor White
+        Write-Host ""
+        Write-Host "  Press Ctrl+C to stop the server." -ForegroundColor DarkGray
+        Write-Host ""
+
+        # Open browser automatically after 2 seconds
+        Start-Job -ScriptBlock {
+            Start-Sleep -Seconds 2
+            Start-Process "http://localhost:$using:PORT/login.html"
+        } | Out-Null
+
+        & node "$FRONTEND\server.js"
+        exit 0
     } catch { }
 }
 
-if ($pythonCmd) {
-    Write-Host ""
-    Write-Host "[INFO] Serving frontend at http://localhost:$PORT" -ForegroundColor Cyan
-    Write-Host "[INFO] Open your browser and navigate to:" -ForegroundColor DarkGray
-    Write-Host "         http://localhost:$PORT/login.html" -ForegroundColor White
-    Write-Host ""
-    Write-Host "  Press Ctrl+C to stop the server." -ForegroundColor DarkGray
-    Write-Host ""
-
-    # Open browser automatically after 2 seconds
-    Start-Job -ScriptBlock {
-        Start-Sleep -Seconds 2
-        Start-Process "http://localhost:$using:PORT/login.html"
-    } | Out-Null
-
-    Set-Location $FRONTEND
-    & $pythonCmd -m http.server $PORT
-    exit 0
-}
-
-# Fallback: npx serve
-try {
-    $nodeVer = & node --version 2>&1
-    Write-Host "[OK] Node detected: $nodeVer - using npx serve" -ForegroundColor Green
-    Write-Host ""
-    Write-Host "[INFO] Serving frontend at http://localhost:$PORT" -ForegroundColor Cyan
-    Write-Host "[INFO] Open: http://localhost:$PORT/login.html" -ForegroundColor White
-    Write-Host ""
-
-    Start-Job -ScriptBlock {
-        Start-Sleep -Seconds 3
-        Start-Process "http://localhost:$using:PORT/login.html"
-    } | Out-Null
-
-    Set-Location $FRONTEND
-    & npx -y serve -l $PORT .
-    exit 0
-} catch { }
-
-# Last resort: PowerShell built-in HTTP listener
-Write-Host "[WARN] Python and Node not found. Using built-in PowerShell HTTP server." -ForegroundColor Yellow
-Write-Host ""
-Write-Host "[INFO] Serving frontend at http://localhost:$PORT" -ForegroundColor Cyan
+# Fallback: Windows PowerShell built-in HTTP listener (Zero dependencies)
+Write-Host "[INFO] Using built-in Windows HTTP server on port $PORT" -ForegroundColor Cyan
 Write-Host "[INFO] Open: http://localhost:$PORT/login.html" -ForegroundColor White
 Write-Host ""
 Write-Host "  Press Ctrl+C to stop the server." -ForegroundColor DarkGray
